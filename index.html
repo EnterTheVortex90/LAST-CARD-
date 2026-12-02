@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Last Card!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,700&family=Archivo+Black&display=swap" rel="stylesheet" />
+    <script>
+/* qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) — inlined so the join QR always renders, no network needed */
+/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
+</script>
+    <style>
+      :root{
+        --page:#fdf0dd; --page-ink:#3d2b1f; --panel:#fffdf7; --panel-line:#eed9bd;
+        --ink-soft:#8a7160; --table:#f97e68; --table-edge:#ef6a52; --table-ink:#552a18;
+        --red:#ee4b33; --yellow:#f5b921; --green:#2e9e4f; --blue:#2470c9; --wild:#4a3b32;
+        --accent:#ee4b33; --accent-ink:#ffffff; --gold:#ffc53d;
+        --wood-hi:#eec088; --wood:#d29c55; --wood-lo:#b57f3a;
+        --felt-hi:#ff9d8a; --felt:#f97e68; --felt-lo:#ef6a52;
+        --shadow:0 10px 28px rgba(146,90,20,.18);
+        --shadow-deep:0 24px 48px rgba(146,74,20,.30), 0 4px 10px rgba(120,60,10,.22);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --page:#2a1d13; --page-ink:#f7ead9; --panel:#37271a; --panel-line:#54402a;
+          --ink-soft:#c9ae94; --shadow:0 10px 28px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:var(--page); color:var(--page-ink);
+        -webkit-font-smoothing:antialiased;
+      }
+      body::before{ /* confetti sprinkles across the room — dots and dashes in the four card colours */
+        content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+        background-image:
+          radial-gradient(circle 5px at 12% 18%, rgba(238,75,51,.35) 98%, transparent),
+          radial-gradient(circle 4px at 84% 12%, rgba(36,112,201,.32) 98%, transparent),
+          radial-gradient(circle 5px at 68% 82%, rgba(46,158,79,.32) 98%, transparent),
+          radial-gradient(circle 4px at 26% 88%, rgba(245,185,33,.5) 98%, transparent),
+          radial-gradient(circle 3px at 46% 8%, rgba(245,185,33,.5) 98%, transparent),
+          radial-gradient(circle 4px at 94% 58%, rgba(238,75,51,.3) 98%, transparent),
+          radial-gradient(circle 3px at 4% 52%, rgba(36,112,201,.3) 98%, transparent),
+          radial-gradient(circle 3px at 56% 36%, rgba(46,158,79,.26) 98%, transparent);
+      }
+      .app{position:relative; z-index:1}
+      button,[role="button"],input:not([type="checkbox"]){min-height:44px}
+      button{font-family:inherit; cursor:pointer}
+      button:focus-visible, input:focus-visible{outline:4px solid var(--gold); outline-offset:2px}
+      .app{max-width:1180px; margin:0 auto; padding:14px 14px 40px}
+
+      /* ---------- top bar ---------- */
+      .topbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+      .wordmark{font-family:"Archivo Black",sans-serif; font-size:clamp(24px,4.5vw,38px); letter-spacing:.5px; line-height:1}
+      .wordmark .bang{color:var(--red)}
+      .wordmark small{display:block; font-family:"Archivo",sans-serif; font-weight:700; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ink-soft); margin-top:4px}
+      .topbar .spacer{flex:1}
+      .room-chip{display:flex; align-items:center; gap:8px; background:var(--panel); border:2px solid var(--panel-line); border-radius:12px; padding:6px 8px 6px 14px}
+      .room-chip span{font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-soft)}
+      .room-chip strong{font-family:"Archivo Black",sans-serif; font-size:20px; letter-spacing:4px}
+      .room-chip button{border:0; background:var(--page); color:var(--page-ink); border-radius:8px; padding:6px 12px; font-weight:800; font-size:13px}
+
+      /* ---------- lobby ---------- */
+      .lobby-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:16px; align-items:start}
+      @media (max-width:760px){ .lobby-grid{grid-template-columns:1fr} }
+      .panel{background:var(--panel); border:2px solid var(--panel-line); border-radius:22px; padding:20px; box-shadow:var(--shadow)}
+      .panel h2{margin:0 0 4px; font-family:"Archivo Black",sans-serif; font-size:22px}
+      .panel .sub{margin:0 0 16px; color:var(--ink-soft); font-size:14px; line-height:1.45}
+      label.field{display:block; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px}
+      input.name-input{width:100%; font:inherit; font-size:18px; font-weight:700; padding:10px 14px; border-radius:12px; border:2px solid var(--panel-line); background:var(--page); color:var(--page-ink)}
+      .seats{list-style:none; margin:16px 0; padding:0; display:flex; flex-direction:column; gap:8px}
+      .seats li{display:flex; align-items:center; gap:10px; background:var(--page); border:2px solid var(--panel-line); border-radius:12px; padding:8px 12px; min-height:56px}
+      .avatar{width:38px; height:38px; flex:0 0 38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Archivo Black",sans-serif; color:#fff; font-size:16px}
+      .seats .pname{font-weight:800; font-size:16px}
+      .seats .ptag{font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft)}
+      .seats .remove{margin-left:auto; border:0; background:transparent; color:var(--red); font-weight:800; padding:8px 10px; border-radius:8px}
+      .lobby-actions{display:flex; gap:10px; flex-wrap:wrap}
+      .btn{border:0; border-radius:12px; padding:12px 20px; font-weight:800; font-size:16px; background:var(--panel); color:var(--page-ink); border:2px solid var(--panel-line)}
+      .btn.primary{background:var(--red); border-color:var(--red); color:#fff; font-family:"Archivo Black",sans-serif; letter-spacing:.5px; font-size:18px; padding:14px 26px}
+      .btn.primary:disabled{opacity:.4; cursor:not-allowed}
+      .btn.gold{background:var(--gold); border-color:var(--gold); color:#231a00}
+      .btn:disabled{opacity:.45; cursor:not-allowed}
+      .hint{font-size:13px; color:var(--ink-soft); margin-top:10px; line-height:1.45}
+      .rules{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; font-size:14.5px; line-height:1.45}
+      .rules li{display:flex; gap:10px}
+      .rules .dot{flex:0 0 14px; width:14px; height:14px; border-radius:4px; margin-top:3px}
+      .demo-note{margin-top:14px; font-size:13px; line-height:1.5; color:var(--ink-soft); border-top:2px dashed var(--panel-line); padding-top:12px}
+
+      /* ---------- game layout ---------- */
+      .game-toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+      .turn-banner{font-weight:800; font-size:15px; background:var(--panel); border:2px solid var(--panel-line); border-radius:999px; padding:9px 16px}
+      .turn-banner.mine{border-color:var(--gold); background:var(--gold); color:#231a00}
+      .seg{display:flex; background:var(--panel); border:2px solid var(--panel-line); border-radius:12px; overflow:hidden}
+      .seg button{border:0; background:transparent; color:var(--page-ink); font-weight:800; padding:8px 14px; font-size:14px}
+      .seg button[aria-pressed="true"]{background:var(--page-ink); color:var(--page)}
+      .game-layout{display:grid; grid-template-columns:1.25fr .9fr; gap:16px; align-items:start}
+      @media (max-width:900px){ .game-layout{grid-template-columns:1fr} }
+      .game-layout.view-board .phone-wrap{display:none}
+      .game-layout.view-board{grid-template-columns:1fr}
+      .game-layout.view-hand .board-scene{display:none}
+      .game-layout.view-hand{grid-template-columns:1fr}
+
+      /* ---------- TV board: wooden rim, felt, real depth ---------- */
+      .board-scene{perspective:1300px; perspective-origin:50% 30%; padding:26px 10px 30px; margin:-10px -4px 0; border-radius:30px;
+        background:
+          radial-gradient(circle 6px at 8% 22%, rgba(238,75,51,.4) 98%, transparent),
+          radial-gradient(circle 5px at 93% 16%, rgba(36,112,201,.38) 98%, transparent),
+          radial-gradient(circle 5px at 88% 84%, rgba(46,158,79,.38) 98%, transparent),
+          radial-gradient(circle 6px at 14% 88%, rgba(245,185,33,.55) 98%, transparent),
+          radial-gradient(ellipse 75% 58% at 50% 28%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 60%),
+          radial-gradient(ellipse 120% 100% at 50% 115%, rgba(146,74,20,.35) 0%, rgba(146,74,20,0) 55%),
+          linear-gradient(180deg, #ffeeda 0%, #ffdfc2 58%, #f8cd9f 100%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -30px 50px rgba(146,74,20,.18)}
+      .board-wrap{
+        border-radius:26px; padding:14px; position:relative;
+        transform:rotateX(9deg); transform-origin:50% 100%; transform-style:preserve-3d;
+        background:
+          repeating-linear-gradient(93deg, rgba(255,255,255,.045) 0 3px, rgba(0,0,0,.06) 3px 7px, transparent 7px 26px),
+          repeating-linear-gradient(178deg, rgba(0,0,0,.05) 0 2px, transparent 2px 34px),
+          linear-gradient(150deg, var(--wood-hi) 0%, var(--wood) 42%, var(--wood-lo) 100%);
+        box-shadow:var(--shadow-deep), 0 44px 34px -18px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,220,160,.35), inset 0 -6px 14px rgba(0,0,0,.55);
+      }
+      .board-wrap::after{ /* pale inlay line around the light-wood rim */
+        content:""; position:absolute; inset:7px; border-radius:20px; pointer-events:none;
+        border:1.5px solid rgba(122,74,16,.4);
+        box-shadow:inset 0 1px 2px rgba(122,74,16,.3), 0 1px 0 rgba(255,240,210,.5)}
+      .board-head{display:flex; align-items:center; gap:10px; color:var(--table-ink); padding:2px 8px 12px; flex-wrap:wrap}
+      .board-head .bt{font-family:"Archivo Black",sans-serif; font-size:15px; letter-spacing:1px; text-shadow:0 1px 0 rgba(255,244,220,.6)}
+      .board-head .meta{font-size:13px; font-weight:700; opacity:.9; text-shadow:0 1px 0 rgba(255,244,220,.5)}
+      .dir-pill{margin-left:auto; display:flex; align-items:center; gap:7px; background:rgba(255,250,238,.75); border:1px solid rgba(122,74,16,.3); box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 2px 6px rgba(122,74,16,.25); border-radius:999px; padding:6px 12px; font-weight:800; font-size:13px}
+      .table{
+        position:relative; border-radius:18px; min-height:430px; overflow:hidden;
+        background:
+          repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 26px, rgba(255,255,255,0) 26px 52px),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 26px, rgba(255,255,255,0) 26px 52px),
+          radial-gradient(ellipse 90% 62% at 50% 38%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 55%),
+          linear-gradient(160deg, var(--felt-hi) 0%, var(--felt) 55%, var(--felt-lo) 100%);
+        box-shadow:
+          inset 0 0 0 3px rgba(146,44,20,.22),
+          inset 0 0 0 5px rgba(255,248,230,.35),
+          inset 0 14px 30px rgba(255,255,255,.25),
+          inset 0 -38px 64px rgba(146,44,20,.28),
+          inset 0 0 90px rgba(146,44,20,.16);
+      }
+      .table::before{ /* woven tablecloth grain over the gingham checks */
+        content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:overlay;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+      }
+      .table::after{ /* soft stitched ring on the tablecloth */
+        content:""; position:absolute; left:50%; top:50%; width:340px; height:250px; transform:translate(-50%,-50%);
+        border:2px dashed rgba(255,250,238,.4); border-radius:50%; pointer-events:none;
+        box-shadow:0 0 0 14px rgba(255,255,255,.05), inset 0 0 40px rgba(146,44,20,.08);
+      }
+      .seat{position:absolute; width:172px; text-align:center; color:var(--table-ink); transform:translate(-50%,-50%)}
+      .seat.pos-bottom{left:50%; top:86%}
+      .seat.pos-top{left:50%; top:14%}
+      .seat.pos-left{left:13%; top:50%}
+      .seat.pos-right{left:87%; top:50%}
+      .seat.pos-top-left{left:17%; top:16%}
+      .seat.pos-top-right{left:83%; top:16%}
+      .seat .who{display:inline-flex; align-items:center; justify-content:center; gap:7px; font-weight:800; font-size:14px; text-shadow:none;
+        background:linear-gradient(180deg, #fffaf0, #ffedd6); border:1px solid rgba(122,74,16,.28); border-radius:999px; padding:3px 12px 3px 4px;
+        box-shadow:0 5px 10px rgba(146,74,20,.3), inset 0 1px 0 rgba(255,255,255,.9)}
+      .seat .who .avatar{width:30px; height:30px; flex-basis:30px; font-size:13px; border:2px solid rgba(255,255,255,.7)}
+      .seat .count{font-size:12px; font-weight:700; opacity:.9}
+      .seat .fan{position:relative; height:56px; margin-top:4px; filter:drop-shadow(0 8px 7px rgba(0,0,0,.4))}
+      .fan .back{position:absolute; left:50%; bottom:0; width:32px; height:46px; margin-left:-16px; border-radius:7px; border:2px solid #fff; transform-origin:50% 90%;
+        background:
+          radial-gradient(circle 2.4px at 7px 7px, rgba(255,255,255,.4) 98%, transparent),
+          radial-gradient(circle 2.4px at 21px 21px, rgba(255,255,255,.4) 98%, transparent),
+          linear-gradient(160deg, #ff8a75 0%, #f0563a 55%, #cf3a22 100%);
+        background-size:14px 14px, 14px 14px, cover;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -3px 5px rgba(120,30,10,.35), 1px 2px 0 rgba(120,40,10,.25)}
+      .fan .back::before{content:""; position:absolute; inset:0; border-radius:5px; background:linear-gradient(115deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 42%); pointer-events:none}
+      .fan .back::after{content:""; position:absolute; inset:9px 5px; border-radius:50%; transform:rotate(-24deg);
+        background:radial-gradient(circle at 35% 30%, #fffaf0, #ffe9c9 68%, #ffd9a0);
+        box-shadow:inset 0 1px 3px rgba(255,255,255,.8), inset 0 -2px 4px rgba(146,74,20,.3)}
+      .seat.active .who .avatar{box-shadow:0 0 0 4px var(--gold)}
+      .seat.active .pname-seat{background:var(--gold); color:#231a00; border-radius:6px; padding:1px 7px}
+      .seat .lc-badge{display:none; margin-top:2px; font-family:"Archivo Black",sans-serif; font-size:12px; color:#231a00; background:var(--gold); border-radius:6px; padding:2px 8px}
+      .seat.onecard .lc-badge{display:inline-block; animation:pulse 0.8s ease-in-out infinite alternate}
+      @keyframes pulse{from{transform:scale(1)} to{transform:scale(1.12)}}
+      .centre{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:flex-start; gap:26px; z-index:2; filter:drop-shadow(0 22px 16px rgba(0,0,0,.35))}
+      .pile{text-align:center; color:var(--table-ink); position:relative}
+      .pile::before{ /* soft shadow pool under each pile */
+        content:""; position:absolute; left:50%; top:112px; width:104px; height:20px; transform:translateX(-50%);
+        background:radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 68%); pointer-events:none}
+      .pile .lbl{font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; margin-top:9px; opacity:.95; text-shadow:0 1px 0 rgba(255,244,220,.55); position:relative}
+      .pile .num{font-size:12px; font-weight:700; opacity:.9; text-shadow:0 1px 0 rgba(255,244,220,.5); position:relative}
+      .stack-card{width:86px; height:124px; border-radius:14px; margin:0 auto; position:relative;
+        box-shadow:0 16px 24px rgba(0,0,0,.45), 0 3px 6px rgba(0,0,0,.35)}
+      .stack-card.back{border:3px solid #fff;
+        background:
+          radial-gradient(circle 3px at 8px 8px, rgba(255,255,255,.4) 98%, transparent),
+          radial-gradient(circle 3px at 24px 24px, rgba(255,255,255,.4) 98%, transparent),
+          linear-gradient(160deg, #ff8a75 0%, #f0563a 55%, #cf3a22 100%);
+        background-size:16px 16px, 16px 16px, cover;
+        /* the deck's edge: stacked card layers peeking out bottom-right */
+        box-shadow:
+          2px 2px 0 -1px #e8e4da, 2px 2px 0 0 rgba(0,0,0,.3),
+          4px 4px 0 -1px #d9d4c7, 4px 4px 0 0 rgba(0,0,0,.28),
+          6px 6px 0 -1px #c9c3b2, 6px 6px 0 0 rgba(0,0,0,.25),
+          0 18px 26px rgba(0,0,0,.5)}
+      .stack-card.back::before{content:""; position:absolute; inset:0; border-radius:9px; background:linear-gradient(115deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 45%); pointer-events:none; z-index:1}
+      .stack-card.back::after{content:"LAST CARD!"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; font-family:"Archivo Black",sans-serif; font-size:12px; color:#cf3a22; border-radius:50%; margin:auto; width:64px; height:64px; transform:rotate(-18deg); padding:4px;
+        background:radial-gradient(circle at 35% 28%, #fffaf0, #ffe9c9 68%, #ffd9a0);
+        box-shadow:inset 0 2px 4px rgba(255,255,255,.8), inset 0 -3px 6px rgba(146,74,20,.3), 0 2px 5px rgba(120,40,10,.3)}
+      button.stack-card{cursor:pointer; padding:0; font:inherit}
+      button.stack-card:disabled{cursor:default}
+      .stack-card.back.clickable{animation:pulse 0.9s ease-in-out infinite alternate}
+      .pending-badge{position:absolute; left:50%; top:38%; transform:translateX(-50%); background:var(--red); color:#fff; font-family:"Archivo Black",sans-serif; font-size:15px; border-radius:999px; padding:6px 16px; box-shadow:0 4px 12px rgba(0,0,0,.4); z-index:3}
+      .active-colour{display:flex; align-items:center; gap:7px; justify-content:center; margin-top:10px; color:var(--table-ink); font-weight:800; font-size:13px}
+      .active-colour .swatch{width:20px; height:20px; flex:0 0 20px; border-radius:6px; border:2px solid #fff}
+      @media (max-width:640px){
+        .seat{width:92px}
+        .seat.pos-left{left:14%} .seat.pos-right{left:86%}
+        .seat .who{font-size:11px; gap:4px}
+        .seat .who .avatar{width:22px; height:22px; flex-basis:22px; font-size:10px}
+        .seat .fan{height:36px}
+        .fan .back{width:20px; height:30px; margin-left:-10px; border-radius:4px}
+        .centre{gap:8px}
+        #discardSlot{width:54px; height:80px}
+        .pile::before{top:70px; width:66px}
+        .stack-card{width:54px; height:80px}
+        .stack-card.back::after{width:42px; height:42px; font-size:8px}
+        .card.small{width:54px; height:80px}
+        .card.small .oval .val{font-size:17px}
+        .card.small .corner{font-size:10px}
+      }
+
+      /* ---------- cards: printed stock, gloss, embossed oval ---------- */
+      .card{--c:var(--wild); --c-hi:#7a675c; --c-lo:#2e211b;
+        width:86px; height:124px; border-radius:14px; border:3px solid #fff; position:relative; color:#fff; flex:0 0 auto; overflow:hidden;
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E"),
+          linear-gradient(155deg, var(--c-hi) 0%, var(--c) 46%, var(--c-lo) 130%);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.55), inset 0 -4px 8px rgba(0,0,0,.28), inset 2px 0 4px rgba(255,255,255,.12),
+          1px 1px 0 #ddd6c6, 2px 2px 0 #c9c2b0,
+          0 14px 22px rgba(0,0,0,.45), 0 3px 5px rgba(0,0,0,.3)}
+      .card.red{--c:var(--red); --c-hi:#ff7a68; --c-lo:#8f1212}
+      .card.yellow{--c:var(--yellow); --c-hi:#ffdf7a; --c-lo:#9a6d05}
+      .card.green{--c:var(--green); --c-hi:#63d585; --c-lo:#145c2a}
+      .card.blue{--c:var(--blue); --c-hi:#63a5ef; --c-lo:#123f78}
+      .card::before{ /* gloss sweep across the face */
+        content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+        background:linear-gradient(112deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 30%, rgba(255,255,255,0) 52%, rgba(0,0,0,.10) 100%)}
+      .card::after{ /* paper edge on the bottom-right */
+        content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:9px;
+        box-shadow:inset -2px -2px 0 rgba(0,0,0,.18), inset 1px 1px 0 rgba(255,255,255,.25)}
+      .card .oval{position:absolute; inset:15px 6px; background:linear-gradient(160deg, #ffffff 0%, #f1ead9 78%, #ddd3ba 100%); border-radius:50%; transform:rotate(-24deg); display:flex; align-items:center; justify-content:center; z-index:1;
+        box-shadow:inset 0 -4px 8px rgba(0,0,0,.16), inset 0 3px 5px rgba(255,255,255,.9), 0 2px 5px rgba(0,0,0,.28)}
+      .card .oval .val{transform:rotate(24deg); font-family:"Archivo Black",sans-serif; font-size:30px; color:var(--c); text-shadow:1px 1px 0 rgba(255,255,255,.65), -1px -1px 0 rgba(0,0,0,.12)}
+      .card.wildcard .oval{background:conic-gradient(from -12deg, #ff6a5c 0 25%, #ffd34d 0 50%, #4cc873 0 75%, #4a90e2 0); box-shadow:inset 0 -5px 9px rgba(0,0,0,.3), inset 0 3px 5px rgba(255,255,255,.45), 0 2px 5px rgba(0,0,0,.3)}
+      .card.wildcard .oval .val{color:#fff; font-size:15px; text-shadow:0 1px 3px rgba(0,0,0,.65)}
+      .card .corner{position:absolute; z-index:3; font-family:"Archivo Black",sans-serif; font-size:14px; line-height:1; text-shadow:0 1px 0 rgba(255,255,255,.3), 0 2px 3px rgba(0,0,0,.4)}
+      .card .corner.tl{top:6px; left:8px}
+      .card .corner.br{bottom:6px; right:8px; transform:rotate(180deg)}
+      .card.small{width:86px; height:124px}
+      /* discard pile: the last few cards peek out under the top one */
+      #discardSlot{position:relative; width:86px; height:124px; margin:0 auto}
+      #discardSlot .under{position:absolute; inset:0}
+      #discardSlot .under.u1{transform:rotate(-7deg) translate(-3px,2px); filter:brightness(.82)}
+      #discardSlot .under.u2{transform:rotate(5deg) translate(3px,1px); filter:brightness(.68)}
+      #discardSlot .top-card{position:absolute; inset:0; transform:rotate(-1.5deg)}
+
+      /* ---------- phone hand ---------- */
+      .phone-wrap{background:var(--panel); border:2px solid var(--panel-line); border-radius:18px; padding:16px; box-shadow:var(--shadow)}
+      .phone-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+      .phone-head h2{margin:0; font-family:"Archivo Black",sans-serif; font-size:20px}
+      .phone-head .sub2{color:var(--ink-soft); font-size:13px; font-weight:700}
+      .hand{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 6px; perspective:700px;
+        background:radial-gradient(ellipse 90% 100% at 50% 0%, rgba(0,0,0,.07), rgba(0,0,0,0) 70%); border-radius:14px; padding:14px 10px 10px}
+      button.pcard{padding:0; border:0; background:transparent; text-align:left}
+      button.pcard .card{transition:transform .14s ease}
+      button.pcard.playable .card{box-shadow:0 0 0 3px var(--gold), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -4px 8px rgba(0,0,0,.28), 1px 1px 0 #ddd6c6, 2px 2px 0 #c9c2b0, 0 22px 28px rgba(0,0,0,.42); transform:translateY(-12px) rotate(-1.5deg) rotateX(7deg)}
+      button.pcard.dim{opacity:.45}
+      button.pcard:disabled{cursor:default}
+      .phone-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+      .log{margin-top:14px; border-top:2px dashed var(--panel-line); padding-top:10px; font-size:13.5px; line-height:1.55; color:var(--ink-soft); max-height:132px; overflow:auto}
+      .log div:first-child{color:var(--page-ink); font-weight:700}
+
+      /* ---------- join panel: QR + code + phone form ---------- */
+      .side-stack{display:flex; flex-direction:column; gap:16px}
+      .join-panel{border-color:#e3b273; background:linear-gradient(170deg, var(--panel) 0%, var(--page) 130%)}
+      .join-top{display:flex; gap:16px; align-items:flex-start}
+      .qr-box{flex:0 0 auto; width:168px; height:168px; background:#fff; border:2px solid #3d2b1f; border-radius:16px; padding:10px; box-shadow:0 10px 22px rgba(146,74,20,.28), inset 0 0 0 4px #fff}
+      .qr-box svg{width:100%; height:100%; display:block}
+      .qr-caption{margin-top:8px; font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-soft); text-align:center}
+      .qr-fallback{width:100%; height:100%; display:flex; align-items:center; justify-content:center; text-align:center; font-family:"Archivo Black",sans-serif; font-size:19px; letter-spacing:3px; color:#191817; line-height:1.5}
+      .join-code{font-family:"Archivo Black",sans-serif; font-size:34px; letter-spacing:7px; line-height:1.05}
+      .join-steps{margin:8px 0 0; padding:0; list-style:none; font-size:13.5px; line-height:1.5; color:var(--ink-soft); display:flex; flex-direction:column; gap:5px}
+      .join-steps b{color:var(--page-ink)}
+      .join-steps .n{display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:var(--red); color:#fff; font-size:11px; font-weight:800; margin-right:6px; vertical-align:1px}
+      .join-addr{margin-top:10px; font-size:13px; line-height:1.5; background:var(--page); border:2px dashed var(--panel-line); border-radius:10px; padding:8px 11px; overflow-wrap:break-word}
+      .join-addr .long-url{word-break:break-all}
+      .join-addr b{letter-spacing:.4px}
+      .link-row{display:flex; gap:8px; margin-top:10px}
+      .link-row input{flex:1; min-width:0; font:inherit; font-size:14px; font-weight:600; padding:9px 12px; border-radius:10px; border:2px solid var(--panel-line); background:var(--page); color:var(--page-ink)}
+      .link-row button{border:0; border-radius:10px; background:var(--page-ink); color:var(--page); font-weight:800; padding:9px 14px; font-size:14px}
+      .phone-join{margin-top:14px; border-top:2px dashed var(--panel-line); padding-top:14px}
+      .phone-join .row{display:flex; gap:8px; flex-wrap:wrap}
+      .phone-join input{flex:1; min-width:130px; font:inherit; font-size:16px; font-weight:700; padding:10px 12px; border-radius:10px; border:2px solid var(--panel-line); background:var(--page); color:var(--page-ink)}
+      @media (max-width:480px){ .join-top{flex-direction:column; align-items:center; text-align:left} .qr-box{width:168px; height:168px} }
+
+      /* ---------- phone join / waiting screen ---------- */
+      .join-wrap{max-width:560px; margin:0 auto}
+      .code-input{width:100%; font:inherit; font-family:"Archivo Black",sans-serif; font-size:30px; letter-spacing:10px; text-transform:uppercase; text-align:center; padding:12px; border-radius:12px; border:2px solid var(--panel-line); background:var(--page); color:var(--page-ink); margin-bottom:14px}
+      .waiting-badge{display:inline-block; background:var(--gold); color:#231a00; font-family:"Archivo Black",sans-serif; border-radius:999px; padding:8px 18px; font-size:15px; margin-bottom:10px}
+      .waiting-list{list-style:none; margin:14px 0; padding:0; display:flex; flex-direction:column; gap:8px; text-align:left}
+      .waiting-list li{display:flex; align-items:center; gap:10px; background:var(--page); border:2px solid var(--panel-line); border-radius:12px; padding:8px 12px; font-weight:800}
+
+      /* ---------- overlays ---------- */
+      .overlay{position:fixed; inset:0; background:rgba(10,10,10,.62); display:flex; align-items:center; justify-content:center; z-index:40; padding:16px}
+      .overlay[hidden]{display:none}
+      .sheet{background:var(--panel); color:var(--page-ink); border-radius:20px; padding:24px; max-width:420px; width:100%; text-align:center; box-shadow:var(--shadow)}
+      .sheet h2{font-family:"Archivo Black",sans-serif; margin:0 0 6px; font-size:26px}
+      .sheet p{color:var(--ink-soft); line-height:1.5; margin:0 0 16px}
+      .colour-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+      .colour-grid button{border:0; border-radius:14px; min-height:64px; font-family:"Archivo Black",sans-serif; font-size:18px; color:#fff}
+      .colour-grid .c-red{background:var(--red)} .colour-grid .c-yellow{background:var(--yellow); color:#3a2a00}
+      .colour-grid .c-green{background:var(--green)} .colour-grid .c-blue{background:var(--blue)}
+      .flash{position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(224,64,38,.93); color:#fff; text-align:center; padding:20px}
+      .flash[hidden]{display:none}
+      .flash .big{font-family:"Archivo Black",sans-serif; font-size:clamp(44px,11vw,96px); line-height:1; animation:pulse .5s ease-in-out infinite alternate}
+      .flash .who2{font-size:clamp(18px,4vw,28px); font-weight:800; margin-top:10px}
+      .toast{position:fixed; left:50%; bottom:18px; transform:translateX(-50%) translateY(80px); background:#3d2b1f; color:#fff8ec; font-weight:700; font-size:14px; border-radius:999px; padding:11px 20px; z-index:60; transition:transform .25s ease; max-width:92vw; text-align:center}
+      .toast.show{transform:translateX(-50%) translateY(0)}
+      @media (prefers-reduced-motion: reduce){
+        .flash .big,.seat.onecard .lc-badge,.stack-card.back.clickable{animation:none}
+        button.pcard .card{transition:none}
+      }
+
+      /* ---------- TV target: 960x540, no scroll, inside overscan ---------- */
+      html[data-hatch-target="tv"] body{overflow:hidden; background:#2a1d13}
+      html[data-hatch-target="tv"] .app{max-width:none; height:100vh; padding:32px 56px; display:flex; flex-direction:column}
+      html[data-hatch-target="tv"] .topbar{margin-bottom:8px}
+      html[data-hatch-target="tv"] .wordmark{font-size:26px}
+      html[data-hatch-target="tv"] .wordmark small{display:none}
+      html[data-hatch-target="tv"] .lobby-grid{grid-template-columns:1.15fr .85fr}
+      html[data-hatch-target="tv"] .panel{padding:12px 16px}
+      html[data-hatch-target="tv"] .panel h2{font-size:18px}
+      html[data-hatch-target="tv"] .panel .sub{margin-bottom:8px; font-size:12.5px}
+      html[data-hatch-target="tv"] .demo-note{display:none}
+      html[data-hatch-target="tv"] .hint{display:none}
+      html[data-hatch-target="tv"] .seats{margin:10px 0}
+      html[data-hatch-target="tv"] .seats li{min-height:44px; padding:4px 10px}
+      html[data-hatch-target="tv"] .rules{gap:6px; font-size:12.5px; line-height:1.35}
+      html[data-hatch-target="tv"] input.name-input{padding:6px 12px; font-size:16px}
+      html[data-hatch-target="tv"] .how-panel{display:none}
+      html[data-hatch-target="tv"] .join-panel .phone-join{display:none}
+      html[data-hatch-target="tv"] .join-panel .link-row{display:none}
+      html[data-hatch-target="tv"] .qr-box{width:118px; height:118px; padding:7px}
+      html[data-hatch-target="tv"] .qr-caption{display:none}
+      html[data-hatch-target="tv"] .join-panel .join-addr{display:none}
+      html[data-hatch-target="tv"] #previewHandBtn{display:none}
+      html[data-hatch-target="tv"] .join-code{font-size:26px; letter-spacing:5px}
+      html[data-hatch-target="tv"] .join-steps{font-size:11.5px; gap:3px}
+      html[data-hatch-target="tv"] .join-addr{font-size:11px; padding:6px 9px; margin-top:7px}
+      html[data-hatch-target="tv"] .game-layout{grid-template-columns:1fr; flex:1}
+      html[data-hatch-target="tv"] .phone-wrap{display:none}
+      html[data-hatch-target="tv"] .game-toolbar{margin-bottom:8px}
+      html[data-hatch-target="tv"] .game-toolbar .seg{display:none}
+      html[data-hatch-target="tv"] .table{min-height:0; height:288px}
+      html[data-hatch-target="tv"] button:focus-visible, html[data-hatch-target="tv"] input:focus-visible{outline:5px solid var(--gold); outline-offset:3px}
+    </style>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="wordmark">LAST CARD<span class="bang">!</span>
+          <small>The classic colour-matching card game</small>
+        </div>
+        <div class="spacer"></div>
+        <div class="room-chip" id="roomChip" hidden>
+          <span>Room</span><strong id="roomCodeTop">----</strong>
+          <button type="button" id="copyCodeBtn">Copy</button>
+        </div>
+      </header>
+
+      <!-- ============ LOBBY ============ -->
+      <section id="lobbyScreen">
+        <div class="lobby-grid">
+          <div class="panel">
+            <h2>Lobby</h2>
+            <p class="sub">Host creates the room, everyone scans the QR code or enters the code, picks a name and joins — then the host starts. Phones join live from their own screens and their names appear in the seats below. Demo players can fill any empty seats so you can test the full game solo.</p>
+
+            <label class="field" for="nameInput">Your name</label>
+            <input class="name-input" id="nameInput" type="text" maxlength="14" value="Danny" autocomplete="off" />
+
+            <ul class="seats" id="seatList"></ul>
+
+            <div class="lobby-actions">
+              <button type="button" class="btn" id="addBotBtn">+ Add demo player</button>
+              <button type="button" class="btn" id="newCodeBtn">New code</button>
+              <button type="button" class="btn" id="showJoinBtn">Join a room</button>
+              <button type="button" class="btn primary" id="startBtn">Start game</button>
+              <button type="button" class="btn gold" id="previewHandBtn">Preview my hand</button>
+            </div>
+            <p class="hint" id="startHint">Add at least one more player to start — 2 to 4 players, 7 cards each.</p>
+            <p class="hint">No phone handy? <strong>Preview my hand</strong> starts a demo game against demo players and opens the phone hand view right here — no QR scan needed.</p>
+            <p class="demo-note">On the TV, the other players appear as fanned card backs around the table — 2 players sit opposite each other, 3 players take the top, left and right seats with the bottom seat empty, and 4 players take every side. Hands stay private on each player's own screen; here your hand is the panel next to the board.</p>
+          </div>
+
+          <div class="side-stack">
+          <div class="panel join-panel">
+            <h2>Join this room</h2>
+            <p class="sub">Scan with your phone camera, or open the game link on your phone and enter the code.</p>
+            <div class="join-top">
+              <div>
+                <div class="qr-box" id="qrBox" role="img" aria-label="QR code to join this room"></div>
+                <div class="qr-caption">Scan to join</div>
+              </div>
+              <div style="min-width:0">
+                <label class="field">Room code</label>
+                <div class="join-code" id="joinCodeBig">----</div>
+                <ol class="join-steps">
+                  <li><span class="n">1</span><b>Scan the QR code</b> with your phone camera — it opens the game with this room code filled in. No camera? Open the game link the host shared and tap <b>Join a room</b>.</li>
+                  <li><span class="n">2</span><b>Check the code</b> matches the one above — it's already filled in if you scanned.</li>
+                  <li><span class="n">3</span><b>Pick your name</b> and tap Join lobby. Joining from this device adds you to the seats on the left; on your own phone you get a waiting screen until the host starts.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="join-addr" id="joinAddr">On your phone: open the <b>Last Card!</b> link, tap <b>Join a room</b>, enter code <b id="joinAddrCode">----</b> and choose your name.</div>
+            <div class="link-row">
+              <input type="url" id="gameLinkInput" placeholder="Paste the game link you share (optional)" aria-label="Game link to encode in the QR code" />
+              <button type="button" id="applyLinkBtn">Set link</button>
+            </div>
+            <p class="hint" style="margin-top:8px">The QR code already points at this page with the room code filled in, so a scan lands straight on the join screen. Paste a different link here only if you host the game at another address.</p>
+            <div class="phone-join">
+              <label class="field" for="guestNameInput">Join on this device — no QR needed</label>
+              <div class="row">
+                <input type="text" id="guestNameInput" maxlength="14" placeholder="Player's name" autocomplete="off" />
+                <button type="button" class="btn gold" id="guestJoinBtn">Add to lobby</button>
+              </div>
+            </div>
+            <p class="demo-note">One-screen build: the lobby lives on this screen, so for a room of separate phones add each player here with “Add to lobby”. Live sync between each phone and the TV is the online version.</p>
+          </div>
+
+          <div class="panel how-panel">
+            <h2>How it plays</h2>
+            <p class="sub">Classic rules only — no house rules.</p>
+            <ul class="rules">
+              <li><span class="dot" style="background:var(--red)"></span><span>Match the top card by <strong>colour, number or symbol</strong>. Can't play? Draw 1 — if it matches, you can play it straight away.</span></li>
+              <li><span class="dot" style="background:var(--yellow)"></span><span><strong>Skip</strong> misses the next player. <strong>Reverse</strong> flips direction — in a 2-player game it acts as a Skip.</span></li>
+              <li><span class="dot" style="background:var(--green)"></span><span><strong>+2 stacks on +2 only.</strong> The pile keeps growing until someone can't stack — they draw the whole total and miss their turn.</span></li>
+              <li><span class="dot" style="background:var(--blue)"></span><span><strong>Wild +4 is instant</strong> — no challenge. Next player draws 4 and misses their turn.</span></li>
+              <li><span class="dot" style="background:var(--gold)"></span><span>Down to one card? <strong>LAST CARD!</strong> flashes automatically on the board and on that player's screen. No button, no penalty.</span></li>
+              <li><span class="dot" style="background:var(--wild)"></span><span>First to empty their hand wins the game — then <strong>Rematch</strong> with the same players or <strong>Exit</strong> to the lobby.</span></li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PHONE JOIN ============ -->
+      <section id="joinScreen" hidden>
+        <div class="join-wrap">
+          <div class="panel" id="joinFormPanel">
+            <h2>Join a room</h2>
+            <p class="sub">Enter the 4-letter code shown on the TV, choose your name, and you'll be added to the lobby. The host starts the game when everyone's in.</p>
+            <label class="field" for="joinCodeInput">Room code</label>
+            <input class="code-input" id="joinCodeInput" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="----" />
+            <label class="field" for="joinNameInput">Your name</label>
+            <input class="name-input" id="joinNameInput" type="text" maxlength="14" autocomplete="off" placeholder="e.g. Alex" style="margin-bottom:16px" />
+            <div class="lobby-actions">
+              <button type="button" class="btn primary" id="joinSubmitBtn">Join lobby</button>
+              <button type="button" class="btn" id="joinBackBtn">Back</button>
+            </div>
+            <p class="hint" id="joinError" hidden style="color:var(--red); font-weight:700"></p>
+          </div>
+
+          <div class="panel" id="joinWaitingPanel" hidden style="text-align:center">
+            <span class="waiting-badge">You're in!</span>
+            <h2 id="waitingTitle">Waiting for the host…</h2>
+            <p class="sub" id="waitingSub">You're in the lobby. Keep this screen open — when the host starts, your 7 cards are dealt here.</p>
+            <ul class="waiting-list" id="waitingList"></ul>
+            <div class="lobby-actions" style="justify-content:center">
+              <button type="button" class="btn" id="leaveRoomBtn">Leave room</button>
+              <button type="button" class="btn gold" id="waitingHostBtn">Open host lobby</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="gameScreen" hidden>
+        <div class="game-toolbar">
+          <span class="turn-banner" id="turnBanner">Dealing…</span>
+          <div class="seg" role="group" aria-label="Choose what to show">
+            <button type="button" data-view="both" aria-pressed="true">Board + Hand</button>
+            <button type="button" data-view="board" aria-pressed="false">TV Board</button>
+            <button type="button" data-view="hand" aria-pressed="false">My Hand (phone)</button>
+          </div>
+          <div class="spacer" style="flex:1"></div>
+          <button type="button" class="btn" id="exitBtn">Exit to lobby</button>
+        </div>
+
+        <div class="game-layout" id="gameLayout">
+          <!-- TV board -->
+          <div class="board-scene">
+          <div class="board-wrap" id="boardView">
+            <div class="board-head">
+              <span class="bt">TV BOARD</span>
+              <span class="meta" id="boardMeta">Room ----</span>
+              <span class="dir-pill" id="dirPill">Direction: clockwise</span>
+            </div>
+            <div class="table" id="tableEl">
+              <div class="pending-badge" id="pendingBadge" hidden></div>
+              <div class="centre">
+                <div class="pile">
+                  <button type="button" class="stack-card back" id="drawPileBtn" aria-label="Draw pile — tap to draw"></button>
+                  <div class="lbl">Draw pile</div>
+                  <div class="num" id="deckCount"></div>
+                </div>
+                <div class="pile">
+                  <div id="discardSlot"></div>
+                  <div class="lbl">Discard</div>
+                  <div class="active-colour" id="activeColour"></div>
+                </div>
+              </div>
+              <!-- seats injected here -->
+            </div>
+          </div>
+          </div>
+
+          <!-- Phone hand -->
+          <div class="phone-wrap" id="phoneView">
+            <div class="phone-head">
+              <h2 id="handTitle">Your hand</h2>
+              <span class="sub2" id="handSub"></span>
+            </div>
+            <div class="hand" id="handEl"></div>
+            <div class="phone-actions">
+              <button type="button" class="btn gold" id="drawBtn">Draw a card</button>
+              <button type="button" class="btn" id="passBtn" hidden>Pass turn</button>
+            </div>
+            <div class="log" id="logEl" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- colour picker -->
+    <div class="overlay" id="colourOverlay" hidden>
+      <div class="sheet">
+        <h2>Pick a colour</h2>
+        <p>Your Wild card takes this colour — the next player has to match it.</p>
+        <div class="colour-grid">
+          <button type="button" class="c-red" data-colour="red">Red</button>
+          <button type="button" class="c-yellow" data-colour="yellow">Yellow</button>
+          <button type="button" class="c-green" data-colour="green">Green</button>
+          <button type="button" class="c-blue" data-colour="blue">Blue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- winner -->
+    <div class="overlay" id="winnerOverlay" hidden>
+      <div class="sheet">
+        <h2 id="winnerTitle">Winner!</h2>
+        <p id="winnerText"></p>
+        <div class="lobby-actions" style="justify-content:center">
+          <button type="button" class="btn primary" id="rematchBtn">Rematch</button>
+          <button type="button" class="btn" id="winnerExitBtn">Exit to lobby</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAST CARD flash -->
+    <div class="flash" id="flashEl" hidden>
+      <div class="big">LAST CARD!</div>
+      <div class="who2" id="flashWho"></div>
+    </div>
+
+    <div class="toast" id="toastEl" role="status"></div>
+
+    <script>
+      "use strict";
+      /* ================= state ================= */
+      var COLOURS = ["red","yellow","green","blue"];
+      var COLOUR_HEX = { red:"#e23636", yellow:"#f5b921", green:"#2e9e4f", blue:"#2470c9" };
+      var AVATAR_HEX = ["#e23636","#2470c9","#2e9e4f","#b97d0a"];
+      var BOT_NAMES = ["Mia","Leo","Zara","Kai","Ruby","Omar"];
+      var cardSeq = 0;
+
+      var S = {
+        roomCode: makeCode(),
+        myIdx: 0,               // seat index of this device (0 = host)
+        bots: [],               // names of demo players
+        guests: [],             // names added through the join flow (QR / code + name)
+        gameLink: "",           // optional shared link the QR code points at
+        players: [],            // {name, isBot, hand:[]}
+        deck: [], discard: [],
+        current: 0, dir: 1,
+        activeColour: null,
+        pendingDraw: 0,         // stacked +2 total waiting on current player
+        drewCardId: null,       // card drawn this turn (only it may be played)
+        phase: "lobby",         // lobby | playing | ended
+        turnSeq: 0,             // invalidates stale bot timers
+        pendingWildCard: null   // card id waiting on a colour choice
+      };
+
+      /* ================= helpers ================= */
+      function $(id){ return document.getElementById(id); }
+      function makeCode(){
+        var letters = "ABCDEFGHJKMNPQRSTUVWXYZ", out = "";
+        for (var i=0;i<4;i++) out += letters[Math.floor(Math.random()*letters.length)];
+        return out;
+      }
+      function shuffle(a){
+        for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+        return a;
+      }
+      var toastTimer = null;
+      function toast(msg){
+        var el = $("toastEl"); el.textContent = msg; el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+      }
+      var logLines = [];
+      function log(msg){
+        logLines.unshift(msg);
+        if (logLines.length > 7) logLines.pop();
+        $("logEl").innerHTML = logLines.map(function(l){ return "<div>"+l+"</div>"; }).join("");
+      }
+      function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+      /* ================= deck ================= */
+      function buildDeck(){
+        var deck = [];
+        function add(colour, value){ deck.push({ id: ++cardSeq, colour: colour, value: value }); }
+        COLOURS.forEach(function(c){
+          add(c, "0");
+          ["1","2","3","4","5","6","7","8","9","skip","reverse","draw2"].forEach(function(v){ add(c,v); add(c,v); });
+        });
+        for (var i=0;i<4;i++){ add("wild","wild"); add("wild","wild4"); }
+        return shuffle(deck);
+      }
+      function valueLabel(v){
+        if (v==="skip") return "⊘";
+        if (v==="reverse") return "↺";
+        if (v==="draw2") return "+2";
+        if (v==="wild") return "WILD";
+        if (v==="wild4") return "+4";
+        return v;
+      }
+      function valueName(v){
+        if (v==="skip") return "Skip";
+        if (v==="reverse") return "Reverse";
+        if (v==="draw2") return "Draw 2";
+        if (v==="wild") return "Wild";
+        if (v==="wild4") return "Wild Draw 4";
+        return v;
+      }
+      function cardName(card){
+        if (card.colour==="wild") return valueName(card.value);
+        return card.colour[0].toUpperCase()+card.colour.slice(1) + " " + valueName(card.value);
+      }
+      function topCard(){ return S.discard[S.discard.length-1]; }
+      function canPlay(card){
+        if (S.pendingDraw > 0) return card.value === "draw2";       // only a +2 stacks
+        if (S.drewCardId !== null) return card.id === S.drewCardId && matchesTop(card);
+        return matchesTop(card);
+      }
+      function matchesTop(card){
+        if (card.colour === "wild") return true;
+        var t = topCard();
+        return card.colour === S.activeColour || card.value === t.value;
+      }
+      function drawCards(n){
+        var out = [];
+        for (var i=0;i<n;i++){
+          if (S.deck.length === 0){
+            var top = S.discard.pop();
+            S.deck = shuffle(S.discard);
+            S.discard = top ? [top] : [];
+            if (S.deck.length === 0) break;
+            log("Draw pile ran out — discard pile shuffled back in.");
+          }
+          out.push(S.deck.pop());
+        }
+        return out;
+      }
+
+      /* ================= lobby ================= */
+      function lobbyPlayers(){
+        var me = $("nameInput").value.trim() || "You";
+        var list = [{ name: me, isBot:false }];
+        S.guests.forEach(function(n){ var remote = (typeof NET !== "undefined" && NET.remoteNames.indexOf(n.toLowerCase()) !== -1); list.push({ name:n, isBot: !remote, joined:true }); });
+        S.bots.forEach(function(n){ list.push({ name:n, isBot:true }); });
+        return list;
+      }
+      function renderLobby(){
+        $("roomCodeTop").textContent = S.roomCode;
+        $("roomChip").hidden = false;
+        var list = lobbyPlayers();
+        $("seatList").innerHTML = list.map(function(p, i){
+          var tag = i===0 ? "Host · that's you" : (p.joined ? "Joined · ready" : "Demo player");
+          var remove = p.isBot ? '<button type="button" class="remove" data-remove="'+esc(p.name)+'">Remove</button>' : "";
+          return '<li><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
+                 '<span><span class="pname">'+esc(p.name)+'</span><br><span class="ptag">'+tag+'</span></span>' + remove + '</li>';
+        }).join("");
+        Array.prototype.forEach.call(document.querySelectorAll("[data-remove]"), function(btn){
+          btn.addEventListener("click", function(){
+            var n = btn.getAttribute("data-remove");
+            S.bots = S.bots.filter(function(x){ return x !== n; });
+            S.guests = S.guests.filter(function(x){ return x !== n; });
+            renderLobby();
+          });
+        });
+        renderJoinPanel(list);
+        $("addBotBtn").disabled = list.length >= 4;
+        $("guestJoinBtn").disabled = list.length >= 4;
+        $("startBtn").disabled = list.length < 2;
+        $("startHint").textContent = list.length < 2
+          ? "Add at least one more player to start — 2 to 4 players, 7 cards each."
+          : list.length + " players ready. The host deals 7 cards each and the game starts on the TV board.";
+      }
+
+      /* ================= join: QR code + phone join flow ================= */
+      function joinBaseLink(){
+        if (S.gameLink) return S.gameLink;
+        try { return location.href.split("#")[0].split("?")[0]; } catch (e) { return ""; }
+      }
+      function joinPayload(){
+        var base = joinBaseLink();
+        if (base){
+          var q = base.indexOf("?") === -1 ? "?room=" + S.roomCode : "&room=" + S.roomCode;
+          var h = base.indexOf("#") === -1 ? "#room=" + S.roomCode : "&room=" + S.roomCode;
+          return base + q + h;
+        }
+        return "LAST CARD! Join room " + S.roomCode + " — open the Last Card! link on your phone, tap Join a room, enter code " + S.roomCode + " and choose your name.";
+      }
+      function renderQR(){
+        var box = $("qrBox");
+        if (!box) return;
+        var payload = joinPayload();
+        if (typeof window.qrcode === "function"){
+          try {
+            var qr = window.qrcode(0, "M");
+            qr.addData(payload);
+            qr.make();
+            box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 6, scalable: true });
+            box.setAttribute("aria-label", "QR code to join room " + S.roomCode);
+            return;
+          } catch (e) { /* fall through to the code tile */ }
+        }
+        box.innerHTML = '<div class="qr-fallback">JOIN<br>' + esc(S.roomCode) + '</div>';
+      }
+      function renderJoinPanel(list){
+        $("joinCodeBig").textContent = S.roomCode;
+        var base = joinBaseLink();
+        if (base){
+          $("joinAddr").innerHTML = 'No camera? On your phone go to <b class="long-url">' + esc(joinPayload()) + '</b> — the code is filled in, just pick your name.';
+        } else {
+          $("joinAddr").innerHTML = 'On your phone: open the <b>Last Card!</b> link, tap <b>Join a room</b>, enter code <b>' + esc(S.roomCode) + '</b> and choose your name.';
+        }
+        renderQR();
+      }
+      function addGuest(name){
+        name = (name || "").trim();
+        if (!name){ toast("Type a name first"); return false; }
+        var list = lobbyPlayers();
+        if (list.length >= 4){ toast("Room is full — 4 players max"); return false; }
+        var taken = list.some(function(p){ return p.name.toLowerCase() === name.toLowerCase(); });
+        if (taken){ toast("That name is already in the lobby"); return false; }
+        S.guests.push(name);
+        renderLobby();
+        toast(name + " joined room " + S.roomCode);
+        return true;
+      }
+      function showJoinScreen(code){
+        $("lobbyScreen").hidden = true;
+        $("gameScreen").hidden = true;
+        $("joinScreen").hidden = false;
+        $("joinFormPanel").hidden = false;
+        $("joinWaitingPanel").hidden = true;
+        $("joinError").hidden = true;
+        if (code) $("joinCodeInput").value = code;
+        var f = $("joinCodeInput").value ? $("joinNameInput") : $("joinCodeInput");
+        if (f) f.focus();
+      }
+      function showLobbyScreen(){
+        $("joinScreen").hidden = true;
+        $("gameScreen").hidden = true;
+        $("lobbyScreen").hidden = false;
+        renderLobby();
+      }
+      function submitJoin(){
+        var code = $("joinCodeInput").value.trim().toUpperCase();
+        var name = $("joinNameInput").value.trim();
+        var err = $("joinError");
+        if (!/^[A-Z]{4}$/.test(code)){ err.textContent = "Enter the 4-letter room code from the TV."; err.hidden = false; return; }
+        if (!name){ err.textContent = "Choose a name so the lobby knows who you are."; err.hidden = false; return; }
+        err.hidden = true;
+        if (typeof NET !== "undefined" && NET.tryRemoteJoin(code, name)) return;
+        S.roomCode = code;
+        // On this device the joiner takes a seat in the lobby; the waiting
+        // screen is the phone's view until the host starts.
+        if (!S.guests.some(function(n){ return n.toLowerCase() === name.toLowerCase(); }) &&
+            ($("nameInput").value.trim() || "You").toLowerCase() !== name.toLowerCase()){
+          S.guests.push(name);
+        }
+        $("waitingTitle").textContent = name + ", you're in room " + code;
+        $("waitingSub").textContent = "You're on the list for this room. Your 7 cards will be dealt here when the host starts.";
+        $("waitingList").innerHTML = lobbyPlayers().map(function(p, i){
+          return '<li><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
+                 esc(p.name) + (i===0 ? ' <span class="ptag">· Host</span>' : '') + '</li>';
+        }).join("");
+        $("joinFormPanel").hidden = true;
+        $("joinWaitingPanel").hidden = false;
+        renderLobby();
+      }
+      function requestedRoom(){
+        try {
+          var s = new URLSearchParams(location.search);
+          var code = s.get("room") || s.get("join");
+          if (!code && location.hash){
+            var h = new URLSearchParams(location.hash.slice(1));
+            code = h.get("room") || h.get("join");
+          }
+          code = (code || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+          return /^[A-Z]{4}$/.test(code) ? code : null;
+        } catch (e) { return null; }
+      }
+
+      /* ================= game setup ================= */
+      function startGame(){
+        var names = lobbyPlayers();
+        S.players = names.map(function(p){ return { name:p.name, isBot:p.isBot, hand:[] }; });
+        S.deck = buildDeck();
+        S.discard = []; S.pendingDraw = 0; S.drewCardId = null; S.dir = 1; S.current = 0;
+        for (var r=0;r<7;r++) S.players.forEach(function(p){ p.hand.push(S.deck.pop()); });
+        var first = S.deck.pop();
+        if (first.value === "wild4"){ S.deck.push(first); shuffle(S.deck); first = S.deck.pop(); }
+        S.discard.push(first);
+        S.activeColour = first.colour === "wild" ? COLOURS[Math.floor(Math.random()*4)] : first.colour;
+        S.phase = "playing";
+        logLines = [];
+        log("Game started in room " + S.roomCode + ". " + cardName(first) + " opens the discard pile.");
+        if (first.colour === "wild") log("The opening Wild takes " + S.activeColour + ".");
+        $("lobbyScreen").hidden = true;
+        $("joinScreen").hidden = true;
+        $("gameScreen").hidden = false;
+        $("winnerOverlay").hidden = true;
+        renderAll();
+        maybeBotTurn();
+      }
+      function exitToLobby(){
+        if (typeof NET !== "undefined") NET.onExitToLobby();
+        S.phase = "lobby"; S.turnSeq++;
+        $("joinScreen").hidden = true;
+        $("gameScreen").hidden = true;
+        $("winnerOverlay").hidden = true;
+        $("colourOverlay").hidden = true;
+        $("lobbyScreen").hidden = false;
+        renderLobby();
+      }
+
+      /* ================= turn engine ================= */
+      function advance(steps){
+        var n = S.players.length;
+        S.current = ((S.current + S.dir * steps) % n + n) % n;
+      }
+      function endTurn(){
+        S.drewCardId = null;
+        advance(1);
+        renderAll();
+        maybeBotTurn();
+      }
+      function playCard(playerIdx, card, chosenColour){
+        var p = S.players[playerIdx];
+        p.hand = p.hand.filter(function(c){ return c.id !== card.id; });
+        S.discard.push(card);
+        S.activeColour = card.colour === "wild" ? chosenColour : card.colour;
+        S.drewCardId = null;
+        log(esc(p.name) + " played " + esc(cardName(card)) + (card.colour==="wild" ? " → " + chosenColour : "") + ".");
+
+        if (p.hand.length === 0){
+          S.phase = "ended";
+          renderAll();
+          $("winnerTitle").textContent = NET.winnerTitle(p, playerIdx);
+          $("winnerText").textContent = p.name + " played their last card and emptied their hand. Rematch with the same players, or exit back to the lobby.";
+          $("winnerOverlay").hidden = false;
+          var rb = $("rematchBtn"); if (rb) rb.focus();
+          return;
+        }
+        if (p.hand.length === 1) flashLastCard(p);
+
+        if (card.value === "skip"){
+          advance(1); // land on the skipped player
+          log(esc(S.players[S.current].name) + " is skipped.");
+          advance(1);
+        } else if (card.value === "reverse"){
+          S.dir = -S.dir;
+          log("Direction reversed.");
+          if (S.players.length === 2){ advance(1); log(esc(S.players[S.current].name) + " is skipped — Reverse acts as a Skip with 2 players."); }
+          advance(1);
+        } else if (card.value === "draw2"){
+          S.pendingDraw += 2;
+          advance(1);
+          log("Draw pile is at +" + S.pendingDraw + " — " + esc(S.players[S.current].name) + " can stack a +2 or pick up " + S.pendingDraw + ".");
+        } else if (card.value === "wild4"){
+          advance(1);
+          var victim = S.players[S.current];
+          victim.hand.push.apply(victim.hand, drawCards(4));
+          log(esc(victim.name) + " picks up 4 and misses their turn. No challenge.");
+          advance(1);
+        } else {
+          advance(1);
+        }
+        renderAll();
+        maybeBotTurn();
+      }
+      function humanDraw(){
+        if (S.phase !== "playing" || S.current !== (S.myIdx || 0)) return;
+        if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"draw"}); return; }
+        var me = S.players[S.myIdx || 0];
+        if (S.pendingDraw > 0){
+          var n = S.pendingDraw; S.pendingDraw = 0;
+          me.hand.push.apply(me.hand, drawCards(n));
+          log("You had no +2 to stack — you pick up " + n + " and miss your turn.");
+          endTurn();
+          return;
+        }
+        if (S.drewCardId !== null) return;
+        var drawn = drawCards(1);
+        if (!drawn.length) return;
+        me.hand.push(drawn[0]);
+        S.drewCardId = drawn[0].id;
+        log("You drew " + esc(cardName(drawn[0])) + ".");
+        if (matchesTop(drawn[0])){
+          toast("That card plays — tap it, or pass.");
+          renderAll();
+        } else {
+          toast("No match — turn passes.");
+          renderAll();
+          var seq = ++S.turnSeq;
+          setTimeout(function(){ if (S.turnSeq === seq && S.phase === "playing" && S.current === (S.myIdx || 0)) endTurn(); }, 800);
+        }
+      }
+      function flashLastCard(player){
+        $("flashWho").textContent = player.name + " is down to one card";
+        var el = $("flashEl");
+        el.hidden = false;
+        setTimeout(function(){ el.hidden = true; }, 1600);
+      }
+
+      /* ================= bots ================= */
+      function maybeBotTurn(){
+        if (typeof NET !== "undefined" && NET.remote) return;
+        if (S.phase !== "playing") return;
+        var p = S.players[S.current];
+        if (!p || !p.isBot) return;
+        var seq = ++S.turnSeq;
+        setTimeout(function(){
+          if (S.turnSeq !== seq || S.phase !== "playing") return;
+          botAct(S.current);
+        }, 950);
+      }
+      function botAct(idx){
+        var p = S.players[idx];
+        if (S.pendingDraw > 0){
+          var stack = p.hand.filter(function(c){ return c.value === "draw2"; })[0];
+          if (stack){ playCard(idx, stack, null); return; }
+          var n = S.pendingDraw; S.pendingDraw = 0;
+          p.hand.push.apply(p.hand, drawCards(n));
+          log(esc(p.name) + " can't stack — picks up " + n + " and misses their turn.");
+          endTurn();
+          return;
+        }
+        var playable = p.hand.filter(matchesTop);
+        // prefer action cards, keep wilds for when nothing else plays
+        var nonWild = playable.filter(function(c){ return c.colour !== "wild"; });
+        var pick = nonWild[0] || playable[0];
+        if (pick){
+          var colour = null;
+          if (pick.colour === "wild") colour = botColour(p);
+          playCard(idx, pick, colour);
+          return;
+        }
+        var drawn = drawCards(1);
+        if (drawn.length){
+          p.hand.push(drawn[0]);
+          log(esc(p.name) + " couldn't play and drew a card.");
+          if (matchesTop(drawn[0])){
+            var c2 = drawn[0].colour === "wild" ? botColour(p) : null;
+            setTimeout(function(){ if (S.phase === "playing" && S.current === idx) playCard(idx, drawn[0], c2); }, 450);
+            renderAll();
+            return;
+          }
+        }
+        endTurn();
+      }
+      function botColour(p){
+        var counts = { red:0, yellow:0, green:0, blue:0 };
+        p.hand.forEach(function(c){ if (counts[c.colour] !== undefined) counts[c.colour]++; });
+        var best = "red", bestN = -1;
+        COLOURS.forEach(function(c){ if (counts[c] > bestN){ bestN = counts[c]; best = c; } });
+        return best;
+      }
+
+      /* ================= rendering ================= */
+      function cardHTML(card, small){
+        var label = valueLabel(card.value);
+        var cls = card.colour === "wild" ? "card wildcard" : "card " + card.colour;
+        return '<div class="'+cls+(small?" small":"")+'">' +
+          '<span class="corner tl">'+label+'</span>' +
+          '<div class="oval"><span class="val">'+label+'</span></div>' +
+          '<span class="corner br">'+label+'</span></div>';
+      }
+      function seatPositions(count){
+        if (count === 2) return ["pos-bottom","pos-top"];
+        if (count === 3) return ["pos-top","pos-left","pos-right"];
+        return ["pos-bottom","pos-right","pos-top","pos-left"];
+      }
+      function renderBoard(){
+        var table = $("tableEl");
+        Array.prototype.forEach.call(table.querySelectorAll(".seat"), function(el){ el.remove(); });
+        var positions = seatPositions(S.players.length);
+        S.players.forEach(function(p, i){
+          var seat = document.createElement("div");
+          seat.className = "seat " + positions[i] + (i === S.current && S.phase === "playing" ? " active" : "") + (p.hand.length === 1 ? " onecard" : "");
+          var fan = "";
+          var n = Math.min(p.hand.length, 9);
+          for (var k=0;k<n;k++){
+            var rot = n === 1 ? 0 : (-18 + (36/(n-1))*k);
+            var off = n === 1 ? 0 : (-(n-1)*9 + k*18);
+            fan += '<span class="back" style="transform:translateX('+off+'px) rotate('+rot+'deg)"></span>';
+          }
+          seat.innerHTML =
+            '<div class="who"><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
+            '<span class="pname-seat">'+esc(p.name)+(i === (S.myIdx || 0) ? " (you)" : "")+'</span></div>' +
+            '<div class="fan">'+fan+'</div>' +
+            '<div class="count">'+p.hand.length+' card'+(p.hand.length===1?"":"s")+'</div>' +
+            '<span class="lc-badge">LAST CARD!</span>';
+          table.appendChild(seat);
+        });
+        var under = "";
+        if (S.discard.length > 2) under += '<div class="under u2">' + cardHTML(S.discard[S.discard.length-3], true) + '</div>';
+        if (S.discard.length > 1) under += '<div class="under u1">' + cardHTML(S.discard[S.discard.length-2], true) + '</div>';
+        $("discardSlot").innerHTML = under + '<div class="top-card">' + cardHTML(topCard(), true) + '</div>';
+        $("deckCount").textContent = S.deck.length + " cards left";
+        $("boardMeta").textContent = "Room " + S.roomCode + " · " + S.players.length + " players";
+        $("dirPill").textContent = S.dir === 1 ? "Direction: clockwise ↻" : "Direction: anti-clockwise ↺";
+        var pb = $("pendingBadge");
+        if (S.pendingDraw > 0){ pb.hidden = false; pb.textContent = "+" + S.pendingDraw + " stacked — stack a +2 or pick up"; }
+        else pb.hidden = true;
+        $("activeColour").innerHTML = 'Active colour <span class="swatch" style="background:'+COLOUR_HEX[S.activeColour]+'"></span> ' + S.activeColour;
+        var myTurn = S.phase === "playing" && S.current === (S.myIdx || 0);
+        $("drawPileBtn").disabled = !myTurn;
+        $("drawPileBtn").classList.toggle("clickable", myTurn);
+      }
+      function renderHand(){
+        var me = S.players[S.myIdx || 0];
+        if (!me) return;
+        var myTurn = S.phase === "playing" && S.current === (S.myIdx || 0);
+        $("handTitle").textContent = "Your hand — " + me.name;
+        var status;
+        if (S.phase === "ended") status = "Game over";
+        else if (S.pendingDraw > 0 && myTurn) status = "+" + S.pendingDraw + " stacked on you — play a +2 or draw " + S.pendingDraw;
+        else if (myTurn && S.drewCardId !== null) status = "You drew — play that card or pass";
+        else if (myTurn) status = "Your turn — tap a glowing card to play it";
+        else status = "Waiting for " + S.players[S.current].name + "…";
+        $("handSub").textContent = status;
+        $("handEl").innerHTML = "";
+        me.hand.forEach(function(card){
+          var playable = myTurn && canPlay(card);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pcard" + (myTurn ? (playable ? " playable" : " dim") : "");
+          btn.disabled = !playable;
+          btn.setAttribute("aria-label", cardName(card) + (playable ? " — play" : ""));
+          btn.innerHTML = cardHTML(card, false);
+          btn.addEventListener("click", function(){
+            if (card.colour === "wild"){
+              S.pendingWildCard = card.id;
+              $("colourOverlay").hidden = false;
+              var first = document.querySelector("#colourOverlay button");
+              if (first) first.focus();
+            } else {
+              NET.humanPlay(card, null);
+            }
+          });
+          $("handEl").appendChild(btn);
+        });
+        $("drawBtn").disabled = !myTurn || S.drewCardId !== null;
+        $("drawBtn").textContent = (myTurn && S.pendingDraw > 0) ? "Pick up " + S.pendingDraw : "Draw a card";
+        $("passBtn").hidden = !(myTurn && S.drewCardId !== null);
+        var banner = $("turnBanner");
+        if (S.phase === "ended"){ banner.textContent = "Game over"; banner.className = "turn-banner"; }
+        else if (myTurn){ banner.textContent = "Your turn"; banner.className = "turn-banner mine"; }
+        else { banner.textContent = S.players[S.current].name + "'s turn"; banner.className = "turn-banner"; }
+      }
+      function renderAll(){ renderBoard(); renderHand(); }
+
+      /* ================= wiring ================= */
+      $("addBotBtn").addEventListener("click", function(){
+        var used = S.bots.concat(S.guests, [$("nameInput").value.trim()]);
+        var next = BOT_NAMES.filter(function(n){ return used.indexOf(n) === -1; })[0];
+        if (next && lobbyPlayers().length < 4){ S.bots.push(next); renderLobby(); }
+      });
+      $("newCodeBtn").addEventListener("click", function(){ S.roomCode = makeCode(); renderLobby(); toast("New room code: " + S.roomCode); });
+      $("copyCodeBtn").addEventListener("click", function(){
+        if (navigator.clipboard) navigator.clipboard.writeText(S.roomCode).then(function(){ toast("Room code " + S.roomCode + " copied"); }, function(){ toast("Room code: " + S.roomCode); });
+        else toast("Room code: " + S.roomCode);
+      });
+      $("nameInput").addEventListener("input", renderLobby);
+      $("startBtn").addEventListener("click", startGame);
+      $("exitBtn").addEventListener("click", exitToLobby);
+      $("winnerExitBtn").addEventListener("click", exitToLobby);
+      $("rematchBtn").addEventListener("click", function(){ if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"rematch"}); return; } S.guests = (typeof NET !== "undefined") ? NET.remoteGuestNames() : []; S.bots = S.players.slice(1).filter(function(p){ return p.isBot; }).map(function(p){ return p.name; }); $("nameInput").value = S.players[0].name; startGame(); });
+      $("drawBtn").addEventListener("click", humanDraw);
+      $("drawPileBtn").addEventListener("click", humanDraw);
+      $("passBtn").addEventListener("click", function(){ if (S.phase !== "playing" || S.current !== (S.myIdx || 0)) return; if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"pass"}); return; } endTurn(); });
+      Array.prototype.forEach.call(document.querySelectorAll("#colourOverlay [data-colour]"), function(btn){
+        btn.addEventListener("click", function(){
+          var card = S.players[S.myIdx || 0].hand.filter(function(c){ return c.id === S.pendingWildCard; })[0];
+          $("colourOverlay").hidden = true;
+          S.pendingWildCard = null;
+          if (card) NET.humanPlay(card, btn.getAttribute("data-colour"));
+        });
+      });
+      function setView(v){
+        Array.prototype.forEach.call(document.querySelectorAll(".seg [data-view]"), function(b){
+          b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false");
+        });
+        $("gameLayout").className = "game-layout" + (v === "board" ? " view-board" : v === "hand" ? " view-hand" : "");
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".seg [data-view]"), function(btn){
+        btn.addEventListener("click", function(){ setView(btn.getAttribute("data-view")); });
+      });
+      $("previewHandBtn").addEventListener("click", function(){
+        while (lobbyPlayers().length < 3){
+          var used = S.bots.concat(S.guests, [$("nameInput").value.trim()]);
+          var next = BOT_NAMES.filter(function(n){ return used.indexOf(n) === -1; })[0];
+          if (!next) break;
+          S.bots.push(next);
+        }
+        renderLobby();
+        startGame();
+        setView("hand");
+        toast("Demo game started — this is the phone hand view. Tap a glowing card to play it.");
+      });
+
+      /* ================= join wiring ================= */
+      $("guestJoinBtn").addEventListener("click", function(){
+        if (addGuest($("guestNameInput").value)) $("guestNameInput").value = "";
+      });
+      $("guestNameInput").addEventListener("keydown", function(e){
+        if (e.key === "Enter"){ e.preventDefault(); $("guestJoinBtn").click(); }
+      });
+      $("applyLinkBtn").addEventListener("click", function(){
+        var v = $("gameLinkInput").value.trim();
+        if (v && !/^https?:\/\//i.test(v)){ toast("That doesn't look like a link — it should start with https://"); return; }
+        S.gameLink = v;
+        renderLobby();
+        toast(v ? "QR code now points at your game link" : "QR code cleared back to the room code");
+      });
+      $("showJoinBtn").addEventListener("click", function(){ showJoinScreen(S.roomCode); });
+      $("joinBackBtn").addEventListener("click", showLobbyScreen);
+      $("joinSubmitBtn").addEventListener("click", submitJoin);
+      $("joinNameInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submitJoin(); } });
+      $("joinCodeInput").addEventListener("input", function(){ $("joinCodeInput").value = $("joinCodeInput").value.toUpperCase(); });
+      $("leaveRoomBtn").addEventListener("click", function(){
+        var name = $("joinNameInput").value.trim();
+        S.guests = S.guests.filter(function(n){ return n.toLowerCase() !== name.toLowerCase(); });
+        showLobbyScreen();
+      });
+      $("waitingHostBtn").addEventListener("click", showLobbyScreen);
+
+      renderLobby();
+      var joinCode = requestedRoom();
+      if (joinCode) showJoinScreen(joinCode);
+      if (document.documentElement.dataset.hatchTarget === "tv") $("addBotBtn").focus();
+    </script>
+    <script>
+    /* ================= Last Card! live joining (PeerJS) =================
+       Host (TV/board — opened with NO ?room= in the URL): creates a Peer
+       called lastcard-XXXX (XXXX = room code), holds the authoritative
+       game state, and broadcasts it to the phones. Phones (?room=XXXX,
+       from the QR code or the link) connect to that peer, send their
+       name, and play by sending actions; the host validates every move
+       with the same locked rules. No server to run or pay for: the free
+       PeerJS cloud broker only introduces the two browsers. If the host
+       tab closes, the game ends. Demo/bot players still fill empty seats
+       for solo testing — a phone join is never faked: without a live
+       Peer connection the join screen shows an error. */
+    (function(){
+    "use strict";
+    var NET = {
+      peerOK: typeof Peer === "function",
+      remote: false, isHost: false,
+      peer: null, hostConn: null,
+      hostConns: {}, remoteNames: [],
+      myName: "", joined: false, joinedViaLink: false,
+      seq: 0, flashName: null, lastFlashName: ""
+    };
+    window.NET = NET;
+
+    NET.winnerTitle = function(p, idx){
+      return (idx === (S.myIdx || 0)) ? "You win!" : p.name + " wins!";
+    };
+    NET.humanPlay = function(card, colour){
+      if (NET.remote){ NET.send({type:"play", cardId: card.id, colour: colour || null}); return; }
+      playCard(S.myIdx || 0, card, colour);
+    };
+    NET.send = function(msg){
+      if (NET.hostConn && NET.hostConn.open){ try { NET.hostConn.send(msg); } catch(e){} }
+    };
+    NET.remoteGuestNames = function(){
+      return S.players.slice(1).filter(function(p){ return !p.isBot; }).map(function(p){ return p.name; });
+    };
+
+    /* ---------------- host side ---------------- */
+    NET.setStatus = function(text){
+      var el = document.getElementById("netStatus");
+      if (!el){
+        el = document.createElement("p");
+        el.id = "netStatus"; el.className = "hint";
+        var hint = document.getElementById("startHint");
+        if (hint && hint.parentNode) hint.parentNode.insertBefore(el, hint.nextSibling);
+      }
+      el.textContent = text;
+    };
+    NET.startHost = function(){
+      if (!NET.peerOK){
+        NET.setStatus("Live joining is unavailable right now — PeerJS didn't load. Check your connection and reload; demo play still works.");
+        return;
+      }
+      if (NET.peer){ try { NET.peer.destroy(); } catch(e){} NET.peer = null; }
+      NET.isHost = true;
+      var id = "lastcard-" + S.roomCode.toLowerCase();
+      NET.setStatus("Connecting live link for room " + S.roomCode + "…");
+      var peer = new Peer(id);
+      NET.peer = peer;
+      peer.on("open", function(){
+        NET.setStatus("Live — phones can join room " + S.roomCode + " by scanning the QR code.");
+      });
+      peer.on("error", function(err){
+        var t = (err && err.type) || "unknown";
+        if (t === "unavailable-id") NET.setStatus("Room " + S.roomCode + " is already open somewhere else — tap New code for a fresh room.");
+        else NET.setStatus("Live joining hit a problem (" + t + ") — demo play still works. Reload to try again.");
+      });
+      peer.on("connection", function(conn){ NET.onHostConnection(conn); });
+    };
+    NET.onHostConnection = function(conn){
+      conn.on("open", function(){ if (!NET.hostConns[conn.peer]) NET.hostConns[conn.peer] = { conn: conn, name: null }; });
+      conn.on("data", function(msg){ NET.onHostMessage(conn, msg); });
+      var done = function(){
+        var rec = NET.hostConns[conn.peer];
+        if (!rec) return;
+        delete NET.hostConns[conn.peer];
+        if (!rec.name) return;
+        var lower = rec.name.toLowerCase();
+        NET.remoteNames = NET.remoteNames.filter(function(n){ return n !== lower; });
+        if (S.phase === "lobby"){
+          S.guests = S.guests.filter(function(n){ return n.toLowerCase() !== lower; });
+          renderLobby(); NET.broadcastLobby();
+        } else if (S.phase === "playing"){
+          var pl = null;
+          S.players.forEach(function(p){ if (p.name.toLowerCase() === lower) pl = p; });
+          if (pl){ pl.isBot = true; log(rec.name + " disconnected — a demo player takes over their hand."); renderAll(); }
+        }
+      };
+      conn.on("close", done);
+      conn.on("error", done);
+    };
+    function stateFor(idx){
+      var winner = null;
+      if (S.phase === "ended"){
+        var w = null;
+        S.players.forEach(function(p){ if (p.hand.length === 0) w = p; });
+        if (w) winner = w.name;
+      }
+      return { type:"state", seq: NET.seq, room: S.roomCode, phase: S.phase,
+        current: S.current, dir: S.dir, activeColour: S.activeColour,
+        pendingDraw: S.pendingDraw, drewCardId: S.drewCardId,
+        deckCount: S.deck.length, discard: S.discard,
+        players: S.players.map(function(p){ return {name:p.name, count:p.hand.length, isBot:p.isBot}; }),
+        hand: S.players[idx] ? S.players[idx].hand : [],
+        myIdx: idx, log: (typeof logLines !== "undefined" ? logLines.slice() : []),
+        winner: winner, flashName: NET.flashName };
+    }
+    NET.sendStateTo = function(conn){
+      var rec = NET.hostConns[conn.peer];
+      if (!rec || !rec.name) return;
+      var idx = -1;
+      S.players.forEach(function(p, i){ if (p.name.toLowerCase() === rec.name.toLowerCase()) idx = i; });
+      if (idx < 0) return;
+      try { conn.send(stateFor(idx)); } catch(e){}
+    };
+    NET.broadcastState = function(){
+      if (!NET.isHost || (S.phase !== "playing" && S.phase !== "ended")) return;
+      NET.seq++;
+      Object.keys(NET.hostConns).forEach(function(id){ NET.sendStateTo(NET.hostConns[id].conn); });
+      NET.flashName = null;
+    };
+    NET.broadcastLobby = function(){
+      if (!NET.isHost) return;
+      var msg = {type:"lobby", room: S.roomCode, players: lobbyPlayers(), phase: S.phase};
+      Object.keys(NET.hostConns).forEach(function(id){
+        var c = NET.hostConns[id].conn;
+        if (c && c.open){ try { c.send(msg); } catch(e){} }
+      });
+    };
+    NET.hostDraw = function(idx){
+      if (S.phase !== "playing" || idx < 0 || S.current !== idx) return;
+      var me = S.players[idx];
+      if (S.pendingDraw > 0){
+        var n = S.pendingDraw; S.pendingDraw = 0;
+        me.hand.push.apply(me.hand, drawCards(n));
+        log(me.name + " had no +2 to stack — picks up " + n + " and misses their turn.");
+        endTurn(); return;
+      }
+      if (S.drewCardId !== null) return;
+      var drawn = drawCards(1);
+      if (!drawn.length) return;
+      me.hand.push(drawn[0]);
+      S.drewCardId = drawn[0].id;
+      log(me.name + " drew a card.");
+      if (matchesTop(drawn[0])){ renderAll(); }
+      else {
+        renderAll();
+        var seq = ++S.turnSeq;
+        setTimeout(function(){ if (S.turnSeq === seq && S.phase === "playing" && S.current === idx) endTurn(); }, 800);
+      }
+    };
+    NET.hostRematch = function(){
+      if (S.phase !== "ended") return;
+      S.guests = NET.remoteGuestNames();
+      S.bots = S.players.slice(1).filter(function(p){ return p.isBot; }).map(function(p){ return p.name; });
+      var h = document.getElementById("nameInput");
+      if (h) h.value = S.players[0].name;
+      startGame();
+    };
+    NET.onHostMessage = function(conn, msg){
+      if (!msg || typeof msg !== "object") return;
+      var rec = NET.hostConns[conn.peer];
+      if (!rec){ rec = {conn: conn, name: null}; NET.hostConns[conn.peer] = rec; }
+      if (msg.type === "join"){
+        var name = String(msg.name || "").trim().slice(0, 14);
+        var code = String(msg.room || "").toUpperCase();
+        if (code !== S.roomCode){ try { conn.send({type:"error", message:"Wrong room code — check the code on the TV."}); } catch(e){} return; }
+        if (!name){ try { conn.send({type:"error", message:"Pick a name first."}); } catch(e){} return; }
+        var lower = name.toLowerCase();
+        var existing = NET.remoteNames.indexOf(lower) !== -1;
+        var taken = lobbyPlayers().some(function(p){ return p.name.toLowerCase() === lower; });
+        if (taken && !existing){ try { conn.send({type:"error", message:"That name is already in this room — pick another."}); } catch(e){} return; }
+        if (S.phase !== "lobby" && !existing){ try { conn.send({type:"error", message:"This game already started — wait for the next one."}); } catch(e){} return; }
+        if (lobbyPlayers().length >= 4 && !existing){ try { conn.send({type:"error", message:"Room is full — 4 players max."}); } catch(e){} return; }
+        rec.name = name;
+        if (!existing){
+          if (S.guests.every(function(n){ return n.toLowerCase() !== lower; })) S.guests.push(name);
+          NET.remoteNames.push(lower);
+        }
+        try { conn.send({type:"joined", room: S.roomCode, name: name, players: lobbyPlayers()}); } catch(e){}
+        renderLobby(); NET.broadcastLobby();
+        if (S.phase === "playing" || S.phase === "ended") NET.sendStateTo(conn);
+        return;
+      }
+      if (!rec.name) return;
+      var idx = -1;
+      S.players.forEach(function(p, i){ if (p.name.toLowerCase() === rec.name.toLowerCase()) idx = i; });
+      if (msg.type === "play"){
+        if (S.phase !== "playing" || idx < 0 || S.current !== idx) return;
+        var card = null;
+        S.players[idx].hand.forEach(function(c){ if (c.id === msg.cardId) card = c; });
+        if (!card || !canPlay(card)) return;
+        playCard(idx, card, msg.colour || null);
+        return;
+      }
+      if (msg.type === "draw"){ NET.hostDraw(idx); return; }
+      if (msg.type === "pass"){
+        if (S.phase === "playing" && idx >= 0 && S.current === idx && S.drewCardId !== null) endTurn();
+        return;
+      }
+      if (msg.type === "rematch"){ NET.hostRematch(); return; }
+    };
+    NET.onExitToLobby = function(){
+      if (NET.remote && NET.peer){ try { NET.peer.destroy(); } catch(e){} NET.peer = null; NET.hostConn = null; NET.remote = false; NET.joined = false; }
+      if (NET.isHost) NET.broadcastLobby();
+    };
+
+    /* ---------------- phone side ---------------- */
+    NET.tryRemoteJoin = function(code, name){
+      if (!NET.joinedViaLink) return false;
+      var err = document.getElementById("joinError");
+      if (!NET.peerOK){
+        if (err){ err.textContent = "Live joining didn't load — check your connection and reload the page."; err.hidden = false; }
+        return true;
+      }
+      NET.myName = name; NET.remote = true; S.roomCode = code;
+      document.getElementById("waitingTitle").textContent = name + ", joining room " + code + "…";
+      document.getElementById("waitingSub").textContent = "Connecting to the host…";
+      document.getElementById("joinFormPanel").hidden = true;
+      document.getElementById("joinWaitingPanel").hidden = false;
+      NET.connectToHost(code, name);
+      return true;
+    };
+    NET.connectToHost = function(code, name){
+      if (NET.peer){ try { NET.peer.destroy(); } catch(e){} }
+      NET.joined = false;
+      var peer = new Peer("lastcard-phone-" + Math.random().toString(36).slice(2, 8));
+      NET.peer = peer;
+      var hostId = "lastcard-" + code.toLowerCase();
+      NET.joinTimer = setTimeout(function(){
+        if (!NET.joined) NET.joinFailed("Couldn't reach room " + code + " — is the host's board open on the TV? Check the code and try again.");
+      }, 12000);
+      peer.on("open", function(){
+        var conn = peer.connect(hostId, {reliable: true});
+        NET.hostConn = conn;
+        conn.on("open", function(){ try { conn.send({type:"join", room: code, name: name}); } catch(e){} });
+        conn.on("data", function(msg){ NET.onPhoneMessage(msg); });
+        conn.on("close", function(){ NET.onPhoneDisconnect(); });
+        conn.on("error", function(){ NET.onPhoneDisconnect(); });
+      });
+      peer.on("error", function(err){
+        if (NET.joined) return;
+        var t = (err && err.type) || "";
+        NET.joinFailed(t === "peer-unavailable"
+          ? "Room " + code + " isn't open — is the host's board on the TV? Check the code and try again."
+          : "Couldn't reach the host (" + t + ") — check your connection and try again.");
+      });
+    };
+    NET.joinFailed = function(msg){
+      if (NET.joinTimer){ clearTimeout(NET.joinTimer); NET.joinTimer = null; }
+      if (NET.peer){ try { NET.peer.destroy(); } catch(e){} NET.peer = null; NET.hostConn = null; }
+      NET.remote = false;
+      var err = document.getElementById("joinError");
+      if (err){ err.textContent = msg; err.hidden = false; }
+      document.getElementById("joinFormPanel").hidden = false;
+      document.getElementById("joinWaitingPanel").hidden = true;
+    };
+    NET.onPhoneDisconnect = function(){
+      if (!NET.remote && !NET.joined) return;
+      var wasPlaying = (S.phase === "playing" || S.phase === "ended");
+      NET.remote = false; NET.joined = false;
+      if (NET.peer){ try { NET.peer.destroy(); } catch(e){} NET.peer = null; NET.hostConn = null; }
+      toast("Connection to the host lost" + (wasPlaying ? " — rejoin with the QR code to get back in." : "."));
+      showJoinScreen(S.roomCode);
+      var err = document.getElementById("joinError");
+      if (err){ err.textContent = "Connection to the host was lost. Tap Join again to reconnect."; err.hidden = false; }
+    };
+    NET.renderWaitingList = function(players){
+      var el = document.getElementById("waitingList");
+      if (!el || !players) return;
+      el.innerHTML = players.map(function(p, i){
+        return '<li><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
+          esc(p.name) + (i===0 ? ' <span class="ptag">· Host</span>' : '') + '</li>';
+      }).join("");
+    };
+    NET.onPhoneMessage = function(msg){
+      if (!msg || typeof msg !== "object") return;
+      if (msg.type === "error"){ NET.joinFailed(msg.message || "The host refused the join."); return; }
+      if (msg.type === "joined"){
+        NET.joined = true;
+        if (NET.joinTimer){ clearTimeout(NET.joinTimer); NET.joinTimer = null; }
+        NET.myName = msg.name;
+        document.getElementById("waitingTitle").textContent = msg.name + ", you're in room " + msg.room;
+        document.getElementById("waitingSub").textContent = "You're on the list. Waiting for the host to start…";
+        NET.renderWaitingList(msg.players);
+        return;
+      }
+      if (msg.type === "lobby"){ NET.renderWaitingList(msg.players); return; }
+      if (msg.type === "state"){ NET.applyState(msg); return; }
+    };
+    NET.applyState = function(st){
+      NET.remote = true; NET.joined = true;
+      if (NET.joinTimer){ clearTimeout(NET.joinTimer); NET.joinTimer = null; }
+      S.myIdx = st.myIdx; S.roomCode = st.room; S.phase = st.phase;
+      S.current = st.current; S.dir = st.dir; S.activeColour = st.activeColour;
+      S.pendingDraw = st.pendingDraw; S.drewCardId = st.drewCardId;
+      S.deck = new Array(st.deckCount);
+      S.discard = st.discard || [];
+      S.players = st.players.map(function(p, i){
+        var hand = (i === st.myIdx) ? st.hand : [];
+        if (i !== st.myIdx){ for (var k=0;k<p.count;k++) hand.push({id:"back"+i+"-"+k, colour:"back", value:"back"}); }
+        return {name: p.name, isBot: false, hand: hand};
+      });
+      if (st.log && typeof logLines !== "undefined"){
+        logLines = st.log.slice();
+        var le = document.getElementById("logEl");
+        if (le) le.innerHTML = logLines.map(function(l){ return "<div>"+l+"</div>"; }).join("");
+      }
+      if (st.phase === "playing" || st.phase === "ended"){
+        document.getElementById("lobbyScreen").hidden = true;
+        document.getElementById("joinScreen").hidden = true;
+        document.getElementById("gameScreen").hidden = false;
+        if (st.flashName && st.flashName !== NET.lastFlashName){
+          NET.lastFlashName = st.flashName;
+          flashLastCard({name: st.flashName});
+        }
+        renderAll();
+        if (st.phase === "ended" && st.winner){
+          document.getElementById("winnerTitle").textContent = (st.winner === NET.myName) ? "You win!" : st.winner + " wins!";
+          document.getElementById("winnerText").textContent = st.winner + " played their last card and emptied their hand. Rematch with the same players, or exit back to the lobby.";
+          document.getElementById("winnerOverlay").hidden = false;
+        } else {
+          document.getElementById("winnerOverlay").hidden = true;
+        }
+      }
+    };
+
+    /* ---------------- wiring into the game ---------------- */
+    var _renderAll = renderAll;
+    renderAll = function(){ _renderAll(); NET.broadcastState(); };
+    var _renderLobby = renderLobby;
+    renderLobby = function(){ _renderLobby(); NET.broadcastLobby(); };
+    var _flash = flashLastCard;
+    flashLastCard = function(p){ NET.flashName = p.name; _flash(p); };
+
+    NET.joinedViaLink = (function(){ try { return !!requestedRoom(); } catch(e){ return false; } })();
+    if (!NET.joinedViaLink){
+      NET.startHost();
+      var nc = document.getElementById("newCodeBtn");
+      if (nc) nc.addEventListener("click", function(){ setTimeout(function(){ NET.startHost(); }, 0); });
+      var backBtns = [document.getElementById("joinBackBtn"), document.getElementById("waitingHostBtn")];
+      backBtns.forEach(function(b){
+        if (b) b.addEventListener("click", function(){ setTimeout(function(){ if (!NET.peer && !NET.isHost){ NET.remote = false; NET.startHost(); } }, 0); });
+      });
+    } else {
+      NET.remote = true;
+    }
+    })();
+    </script>
+
+  </body>
+</html>

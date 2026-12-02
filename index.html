@@ -91,6 +91,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .room-chip strong{font-family:"Archivo Black",sans-serif; font-size:20px; letter-spacing:4px}
       .room-chip button{border:0; background:var(--page); color:var(--page-ink); border-radius:8px; padding:6px 12px; font-weight:800; font-size:13px}
 
+      /* ---------- landing ---------- */
+      .landing-wrap{max-width:860px; margin:0 auto}
+      .hero{text-align:center; padding:28px 20px 22px}
+      .hero .wordmark-big{font-family:"Archivo Black",sans-serif; font-size:clamp(44px,10vw,84px); line-height:.95; letter-spacing:1px}
+      .hero .wordmark-big .bang{color:var(--red)}
+      .hero .tagline{font-size:clamp(16px,3.4vw,21px); font-weight:800; margin:12px 0 6px}
+      .hero .intro{color:var(--ink-soft); font-size:15px; line-height:1.55; max-width:560px; margin:0 auto}
+      .landing-cta{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0 0}
+      @media (max-width:560px){ .landing-cta{grid-template-columns:1fr} }
+      .big-choice{border:2px solid var(--panel-line); background:var(--panel); border-radius:20px; padding:20px; text-align:left; box-shadow:var(--shadow)}
+      .big-choice h3{margin:0 0 4px; font-family:"Archivo Black",sans-serif; font-size:21px}
+      .big-choice p{margin:0 0 14px; color:var(--ink-soft); font-size:14px; line-height:1.5}
+      .big-choice .btn{width:100%; justify-content:center}
+      .landing-rules{margin-top:16px}
+      .demo-link{margin-top:14px; text-align:center}
+
       /* ---------- lobby ---------- */
       .lobby-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:16px; align-items:start}
       @media (max-width:760px){ .lobby-grid{grid-template-columns:1fr} }
@@ -410,12 +426,50 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         </div>
       </header>
 
+      <!-- ============ LANDING ============ -->
+      <section id="landingScreen">
+        <div class="landing-wrap">
+          <div class="panel hero">
+            <div class="wordmark-big">LAST CARD<span class="bang">!</span></div>
+            <p class="tagline">The colour-matching card game, round the kitchen table.</p>
+            <p class="intro">This is our game — classic, fast, and a little bit ruthless. The TV is the table in the middle, and your phone is your hand. Deal in, match the colours, and don&rsquo;t get caught holding the cards.</p>
+            <div class="landing-cta">
+              <div class="big-choice">
+                <h3>Host on the TV</h3>
+                <p>Create a lobby on this TV or computer. Friends scan the QR code or open the join link — the room code is already filled in — pick a name, and they&rsquo;re in.</p>
+                <button type="button" class="btn primary" id="createLobbyBtn">Create Lobby</button>
+              </div>
+              <div class="big-choice">
+                <h3>Join on your phone</h3>
+                <p>Got a room code from the TV? Tap here, enter the code, pick a name, and you&rsquo;ll be added to the lobby until the host starts.</p>
+                <button type="button" class="btn gold" id="landingJoinBtn">Join a Room</button>
+              </div>
+            </div>
+            <p class="demo-link"><button type="button" class="btn" id="landingPreviewBtn">Preview my hand (demo)</button></p>
+            <p class="hint" style="text-align:center">Demo starts a solo game against demo players so you can see the phone hand — no QR scan needed. &middot; 2&ndash;4 players &middot; 7 cards each &middot; first to empty their hand wins.</p>
+          </div>
+
+          <div class="panel landing-rules">
+            <h2>How it plays</h2>
+            <p class="sub">Classic rules only — no house rules.</p>
+            <ul class="rules">
+              <li><span class="dot" style="background:var(--red)"></span><span>Match the top card by <strong>colour, number or symbol</strong>. Can't play? Draw 1 — if it matches, you can play it straight away.</span></li>
+              <li><span class="dot" style="background:var(--yellow)"></span><span><strong>Skip</strong> misses the next player. <strong>Reverse</strong> flips direction — in a 2-player game it acts as a Skip.</span></li>
+              <li><span class="dot" style="background:var(--green)"></span><span><strong>+2 stacks on +2 only.</strong> The pile keeps growing until someone can't stack — they draw the whole total and miss their turn.</span></li>
+              <li><span class="dot" style="background:var(--blue)"></span><span><strong>Wild +4 is instant</strong> — no challenge. Next player draws 4 and misses their turn.</span></li>
+              <li><span class="dot" style="background:var(--gold)"></span><span>Down to one card? <strong>LAST CARD!</strong> flashes automatically on the board and on that player's screen. No button, no penalty.</span></li>
+              <li><span class="dot" style="background:var(--wild)"></span><span>First to empty their hand wins the game — then <strong>Rematch</strong> with the same players or <strong>Exit</strong> to the lobby.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ LOBBY ============ -->
-      <section id="lobbyScreen">
+      <section id="lobbyScreen" hidden>
         <div class="lobby-grid">
           <div class="panel">
-            <h2>Lobby</h2>
-            <p class="sub">Host creates the room, everyone scans the QR code or enters the code, picks a name and joins — then the host starts. Phones join live from their own screens and their names appear in the seats below. Demo players can fill any empty seats so you can test the full game solo.</p>
+            <h2>Lobby — you&rsquo;re the host</h2>
+            <p class="sub">This TV is the table. Friends scan the QR code or open the join link, pick a name, and their names appear in the seats below. Press Start when everyone&rsquo;s in. Demo players can fill any empty seats so you can test the full game solo.</p>
 
             <label class="field" for="nameInput">Your name</label>
             <input class="name-input" id="nameInput" type="text" maxlength="14" value="Danny" autocomplete="off" />
@@ -428,6 +482,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <button type="button" class="btn" id="showJoinBtn">Join a room</button>
               <button type="button" class="btn primary" id="startBtn">Start game</button>
               <button type="button" class="btn gold" id="previewHandBtn">Preview my hand</button>
+              <button type="button" class="btn" id="lobbyBackBtn">Back to home</button>
             </div>
             <p class="hint" id="startHint">Add at least one more player to start — 2 to 4 players, 7 cards each.</p>
             <p class="hint">No phone handy? <strong>Preview my hand</strong> starts a demo game against demo players and opens the phone hand view right here — no QR scan needed.</p>
@@ -454,6 +509,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               </div>
             </div>
             <div class="join-addr" id="joinAddr">On your phone: open the <b>Last Card!</b> link, tap <b>Join a room</b>, enter code <b id="joinAddrCode">----</b> and choose your name.</div>
+            <button type="button" class="btn" id="copyLinkBtn" style="margin-top:10px">Copy join link</button>
             <div class="link-row">
               <input type="url" id="gameLinkInput" placeholder="Paste the game link you share (optional)" aria-label="Game link to encode in the QR code" />
               <button type="button" id="applyLinkBtn">Set link</button>
@@ -466,7 +522,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 <button type="button" class="btn gold" id="guestJoinBtn">Add to lobby</button>
               </div>
             </div>
-            <p class="demo-note">One-screen build: the lobby lives on this screen, so for a room of separate phones add each player here with “Add to lobby”. Live sync between each phone and the TV is the online version.</p>
+            <p class="demo-note">Live sync: phones join this room over the internet — this TV is the host, so keep this tab open while you play. If a phone can&rsquo;t reach the room, check the code and that the host board is still open.</p>
           </div>
 
           <div class="panel how-panel">
@@ -725,7 +781,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       function renderLobby(){
         $("roomCodeTop").textContent = S.roomCode;
-        $("roomChip").hidden = false;
+        $("roomChip").hidden = $("lobbyScreen").hidden;
         var list = lobbyPlayers();
         $("seatList").innerHTML = list.map(function(p, i){
           var tag = i===0 ? "Host · that's you" : (p.joined ? "Joined · ready" : "Demo player");
@@ -802,7 +858,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         toast(name + " joined room " + S.roomCode);
         return true;
       }
+      function showLanding(){
+        if (typeof NET !== "undefined" && NET.isHost) NET.stopHost();
+        $("lobbyScreen").hidden = true;
+        $("gameScreen").hidden = true;
+        $("joinScreen").hidden = true;
+        $("landingScreen").hidden = false;
+        $("roomChip").hidden = true;
+      }
       function showJoinScreen(code){
+        $("landingScreen").hidden = true;
         $("lobbyScreen").hidden = true;
         $("gameScreen").hidden = true;
         $("joinScreen").hidden = false;
@@ -814,9 +879,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (f) f.focus();
       }
       function showLobbyScreen(){
+        $("landingScreen").hidden = true;
         $("joinScreen").hidden = true;
         $("gameScreen").hidden = true;
         $("lobbyScreen").hidden = false;
+        $("roomChip").hidden = false;
         renderLobby();
       }
       function submitJoin(){
@@ -872,6 +939,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         logLines = [];
         log("Game started in room " + S.roomCode + ". " + cardName(first) + " opens the discard pile.");
         if (first.colour === "wild") log("The opening Wild takes " + S.activeColour + ".");
+        $("landingScreen").hidden = true;
         $("lobbyScreen").hidden = true;
         $("joinScreen").hidden = true;
         $("gameScreen").hidden = false;
@@ -880,12 +948,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         maybeBotTurn();
       }
       function exitToLobby(){
+        var wasRemote = (typeof NET !== "undefined" && NET.remote);
         if (typeof NET !== "undefined") NET.onExitToLobby();
         S.phase = "lobby"; S.turnSeq++;
         $("joinScreen").hidden = true;
         $("gameScreen").hidden = true;
         $("winnerOverlay").hidden = true;
         $("colourOverlay").hidden = true;
+        if (wasRemote){ showLanding(); return; }
         $("lobbyScreen").hidden = false;
         renderLobby();
       }
@@ -1163,7 +1233,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       Array.prototype.forEach.call(document.querySelectorAll(".seg [data-view]"), function(btn){
         btn.addEventListener("click", function(){ setView(btn.getAttribute("data-view")); });
       });
-      $("previewHandBtn").addEventListener("click", function(){
+      function startDemoGame(){
         while (lobbyPlayers().length < 3){
           var used = S.bots.concat(S.guests, [$("nameInput").value.trim()]);
           var next = BOT_NAMES.filter(function(n){ return used.indexOf(n) === -1; })[0];
@@ -1174,6 +1244,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         startGame();
         setView("hand");
         toast("Demo game started — this is the phone hand view. Tap a glowing card to play it.");
+      }
+      $("previewHandBtn").addEventListener("click", startDemoGame);
+      $("landingPreviewBtn").addEventListener("click", startDemoGame);
+      $("createLobbyBtn").addEventListener("click", function(){
+        S.roomCode = makeCode();
+        showLobbyScreen();
+        renderLobby();
+        if (typeof NET !== "undefined") NET.startHost();
+        toast("Lobby created — room " + S.roomCode + ". Friends can scan the QR code to join.");
+      });
+      $("landingJoinBtn").addEventListener("click", function(){ showJoinScreen(null); });
+      $("lobbyBackBtn").addEventListener("click", function(){ showLanding(); });
+      $("copyLinkBtn").addEventListener("click", function(){
+        var link = joinPayload();
+        if (navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast("Join link copied"); }, function(){ toast(link); });
+        else toast(link);
       });
 
       /* ================= join wiring ================= */
@@ -1191,21 +1277,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         toast(v ? "QR code now points at your game link" : "QR code cleared back to the room code");
       });
       $("showJoinBtn").addEventListener("click", function(){ showJoinScreen(S.roomCode); });
-      $("joinBackBtn").addEventListener("click", showLobbyScreen);
+      function goBackFromJoin(){
+        if (typeof NET !== "undefined" && NET.isHost) showLobbyScreen();
+        else showLanding();
+      }
+      $("joinBackBtn").addEventListener("click", goBackFromJoin);
       $("joinSubmitBtn").addEventListener("click", submitJoin);
       $("joinNameInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submitJoin(); } });
       $("joinCodeInput").addEventListener("input", function(){ $("joinCodeInput").value = $("joinCodeInput").value.toUpperCase(); });
       $("leaveRoomBtn").addEventListener("click", function(){
         var name = $("joinNameInput").value.trim();
+        if (typeof NET !== "undefined" && NET.remote){ NET.onExitToLobby(); showLanding(); return; }
         S.guests = S.guests.filter(function(n){ return n.toLowerCase() !== name.toLowerCase(); });
         showLobbyScreen();
       });
-      $("waitingHostBtn").addEventListener("click", showLobbyScreen);
+      $("waitingHostBtn").addEventListener("click", goBackFromJoin);
 
       renderLobby();
       var joinCode = requestedRoom();
       if (joinCode) showJoinScreen(joinCode);
-      if (document.documentElement.dataset.hatchTarget === "tv") $("addBotBtn").focus();
+      else showLanding();
+      if (document.documentElement.dataset.hatchTarget === "tv") $("createLobbyBtn").focus();
     </script>
     <script>
     /* ================= Last Card! live joining (PeerJS) =================
@@ -1255,6 +1347,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (hint && hint.parentNode) hint.parentNode.insertBefore(el, hint.nextSibling);
       }
       el.textContent = text;
+    };
+    NET.stopHost = function(){
+      if (NET.peer){ try { NET.peer.destroy(); } catch(e){} NET.peer = null; }
+      NET.isHost = false;
+      NET.hostConns = {}; NET.remoteNames = [];
+      NET.setStatus("Live link closed.");
     };
     NET.startHost = function(){
       if (!NET.peerOK){
@@ -1417,7 +1515,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     /* ---------------- phone side ---------------- */
     NET.tryRemoteJoin = function(code, name){
-      if (!NET.joinedViaLink) return false;
+      if (NET.isHost) return false; // the host adds players locally instead
+      NET.joinedViaLink = true;
       var err = document.getElementById("joinError");
       if (!NET.peerOK){
         if (err){ err.textContent = "Live joining didn't load — check your connection and reload the page."; err.hidden = false; }
@@ -1544,17 +1643,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     flashLastCard = function(p){ NET.flashName = p.name; _flash(p); };
 
     NET.joinedViaLink = (function(){ try { return !!requestedRoom(); } catch(e){ return false; } })();
-    if (!NET.joinedViaLink){
-      NET.startHost();
-      var nc = document.getElementById("newCodeBtn");
-      if (nc) nc.addEventListener("click", function(){ setTimeout(function(){ NET.startHost(); }, 0); });
-      var backBtns = [document.getElementById("joinBackBtn"), document.getElementById("waitingHostBtn")];
-      backBtns.forEach(function(b){
-        if (b) b.addEventListener("click", function(){ setTimeout(function(){ if (!NET.peer && !NET.isHost){ NET.remote = false; NET.startHost(); } }, 0); });
-      });
-    } else {
-      NET.remote = true;
-    }
+    // No host is started automatically any more: the host starts only when
+    // "Create Lobby" is tapped on the landing page. A phone that arrives
+    // with ?room= is a joiner, not a host.
+    if (NET.joinedViaLink) NET.remote = true;
+    var nc = document.getElementById("newCodeBtn");
+    if (nc) nc.addEventListener("click", function(){ setTimeout(function(){ if (NET.isHost) NET.startHost(); }, 0); });
     })();
     </script>
 

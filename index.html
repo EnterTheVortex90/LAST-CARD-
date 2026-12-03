@@ -41,12 +41,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     <style>
       :root{
         --page:#fff3a6; --page-ink:#1e2a4a; --panel:#ffffff; --panel-line:#ffd23f;
-        --ink-soft:#5b6b8c; --table:#12b5a5; --table-edge:#0d9488; --table-ink:#073b3a;
+        --ink-soft:#5b6b8c; --table:#312e81; --table-edge:#1e1b4b; --table-ink:#ffffff;
         --red:#ee4b33; --yellow:#f5b921; --green:#2e9e4f; --blue:#2470c9; --wild:#7c3aed;
         --accent:#ff5d8f; --accent-ink:#ffffff; --gold:#ffc53d;
         --pink:#ff5d8f; --teal:#14b8a6; --mint:#a7f3d0; --sky:#7dd3fc;
-        --rim-hi:#ff9ec4; --rim:#ff5d8f; --rim-lo:#e83e8c;
-        --felt-hi:#5eead4; --felt:#14b8a6; --felt-lo:#0d9488;
+        --rim-hi:#ffd166; --rim:#ff5d8f; --rim-lo:#e83e8c;
+        --felt-hi:#a78bfa; --felt:#6d28d9; --felt-lo:#2e1065;
         --shadow:0 10px 28px rgba(30,42,74,.16);
         --shadow-deep:0 24px 48px rgba(30,42,74,.28), 0 4px 10px rgba(30,42,74,.20);
       }
@@ -191,22 +191,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .table{
         position:relative; border-radius:18px; min-height:430px; overflow:hidden;
         background:
-          repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 26px, rgba(255,255,255,0) 26px 52px),
-          repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 26px, rgba(255,255,255,0) 26px 52px),
-          radial-gradient(ellipse 90% 62% at 50% 38%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 55%),
-          linear-gradient(160deg, var(--felt-hi) 0%, var(--felt) 55%, var(--felt-lo) 100%);
+          radial-gradient(ellipse 95% 70% at 50% 32%, rgba(196,141,255,.55) 0%, rgba(124,58,237,.28) 38%, rgba(124,58,237,0) 62%),
+          radial-gradient(ellipse 60% 45% at 50% 50%, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 60%),
+          linear-gradient(160deg, #7c3aed 0%, #4c1d95 52%, #1e1b4b 100%);
         box-shadow:
-          inset 0 0 0 3px rgba(7,59,58,.22),
-          inset 0 0 0 5px rgba(255,255,255,.40),
-          inset 0 14px 30px rgba(255,255,255,.25),
-          inset 0 -38px 64px rgba(7,59,58,.28),
-          inset 0 0 90px rgba(7,59,58,.16);
+          inset 0 0 0 3px rgba(255,209,102,.55),
+          inset 0 0 0 5px rgba(255,255,255,.28),
+          inset 0 14px 30px rgba(255,255,255,.18),
+          inset 0 -38px 64px rgba(10,5,35,.55),
+          inset 0 0 90px rgba(10,5,35,.45);
       }
-      .table::before{ /* woven tablecloth grain over the gingham checks */
+      .table::before{ /* soft velvet grain over the purple felt */
         content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:overlay;
         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
       }
-      .table::after{ /* soft stitched ring on the tablecloth */
+      .table::after{ /* soft stitched ring on the velvet */
         content:""; position:absolute; left:50%; top:50%; width:340px; height:250px; transform:translate(-50%,-50%);
         border:2px dashed rgba(255,250,238,.4); border-radius:50%; pointer-events:none;
         box-shadow:0 0 0 14px rgba(255,255,255,.05), inset 0 0 40px rgba(7,59,58,.10);
@@ -218,7 +217,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .seat.pos-right{left:87%; top:50%}
       .seat.pos-top-left{left:17%; top:16%}
       .seat.pos-top-right{left:83%; top:16%}
-      .seat .who{display:inline-flex; align-items:center; justify-content:center; gap:7px; font-weight:800; font-size:14px; text-shadow:none;
+      .seat .who{display:inline-flex; align-items:center; justify-content:center; gap:7px; font-weight:800; font-size:14px; text-shadow:none; color:#1e2a4a;
         background:linear-gradient(180deg, #ffffff, #fff3a6); border:1px solid rgba(30,42,74,.18); border-radius:999px; padding:3px 12px 3px 4px;
         box-shadow:0 5px 10px rgba(30,42,74,.28), inset 0 1px 0 rgba(255,255,255,.9)}
       .seat .who .avatar{width:30px; height:30px; flex-basis:30px; font-size:13px; border:2px solid rgba(255,255,255,.7)}
@@ -247,7 +246,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         background:radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 68%); pointer-events:none}
       .pile .lbl{font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; margin-top:9px; opacity:.95; text-shadow:0 1px 0 rgba(255,255,255,.6); position:relative}
       .pile .num{font-size:12px; font-weight:700; opacity:.9; text-shadow:0 1px 0 rgba(255,255,255,.6); position:relative}
-      .stack-card{width:86px; height:124px; border-radius:14px; margin:0 auto; position:relative;
+      .stack-card{width:80px; height:124px; aspect-ratio:56 / 87; border-radius:14px; margin:0 auto; position:relative;
         box-shadow:0 16px 24px rgba(0,0,0,.45), 0 3px 6px rgba(0,0,0,.35)}
       .stack-card.back{border:3px solid #fff;
         background:
@@ -279,18 +278,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         .seat .fan{height:36px}
         .fan .back{width:20px; height:30px; margin-left:-10px; border-radius:4px}
         .centre{gap:8px}
-        #discardSlot{width:54px; height:80px}
+        #discardSlot{width:52px; height:81px}
         .pile::before{top:70px; width:66px}
-        .stack-card{width:54px; height:80px}
+        .stack-card{width:52px; height:81px}
         .stack-card.back::after{width:42px; height:42px; font-size:8px}
-        .card.small{width:54px; height:80px}
+        .card.small{width:52px; height:81px}
         .card.small .oval .val{font-size:17px}
         .card.small .corner{font-size:10px}
       }
 
       /* ---------- cards: printed stock, gloss, embossed oval ---------- */
       .card{--c:var(--wild); --c-hi:#a78bfa; --c-lo:#4c1d95;
-        width:86px; height:124px; border-radius:14px; border:3px solid #fff; position:relative; color:#fff; flex:0 0 auto; overflow:hidden;
+        width:80px; height:124px; aspect-ratio:56 / 87; border-radius:14px; border:3px solid #fff; position:relative; color:#fff; flex:0 0 auto; overflow:hidden;
         background:
           url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E"),
           linear-gradient(155deg, var(--c-hi) 0%, var(--c) 46%, var(--c-lo) 130%);
@@ -308,6 +307,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .card::after{ /* paper edge on the bottom-right */
         content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:9px;
         box-shadow:inset -2px -2px 0 rgba(0,0,0,.18), inset 1px 1px 0 rgba(255,255,255,.25)}
+      .card{transform:rotateX(4deg); transform-style:preserve-3d}
       .card .oval{position:absolute; inset:15px 6px; background:linear-gradient(160deg, #ffffff 0%, #f1ead9 78%, #ddd3ba 100%); border-radius:50%; transform:rotate(-24deg); display:flex; align-items:center; justify-content:center; z-index:1;
         box-shadow:inset 0 -4px 8px rgba(0,0,0,.16), inset 0 3px 5px rgba(255,255,255,.9), 0 2px 5px rgba(0,0,0,.28)}
       .card .oval .val{transform:rotate(24deg); font-family:"Archivo Black",sans-serif; font-size:30px; color:var(--c); text-shadow:1px 1px 0 rgba(255,255,255,.65), -1px -1px 0 rgba(0,0,0,.12)}
@@ -316,9 +316,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .card .corner{position:absolute; z-index:3; font-family:"Archivo Black",sans-serif; font-size:14px; line-height:1; text-shadow:0 1px 0 rgba(255,255,255,.3), 0 2px 3px rgba(0,0,0,.4)}
       .card .corner.tl{top:6px; left:8px}
       .card .corner.br{bottom:6px; right:8px; transform:rotate(180deg)}
-      .card.small{width:86px; height:124px}
+      .card.small{width:80px; height:124px}
       /* discard pile: the last few cards peek out under the top one */
-      #discardSlot{position:relative; width:86px; height:124px; margin:0 auto}
+      #discardSlot{position:relative; width:80px; height:124px; margin:0 auto}
       #discardSlot .under{position:absolute; inset:0}
       #discardSlot .under.u1{transform:rotate(-7deg) translate(-3px,2px); filter:brightness(.82)}
       #discardSlot .under.u2{transform:rotate(5deg) translate(3px,1px); filter:brightness(.68)}
@@ -391,9 +391,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         button.pcard .card{transition:none}
       }
 
+      /* ---------- deal / play flight, turn spotlight, colour splash ---------- */
+      .fly-card{position:absolute; z-index:9; width:48px; height:75px; border-radius:9px; border:2px solid #fff; pointer-events:none;
+        background:radial-gradient(circle 3px at 8px 8px, rgba(255,255,255,.4) 98%, transparent), linear-gradient(160deg,#ff8a75 0%,#f0563a 55%,#cf3a22 100%);
+        background-size:16px 16px, cover; box-shadow:0 14px 22px rgba(0,0,0,.5); transition:transform .18s ease, left .18s ease, top .18s ease, opacity .18s ease}
+      .fly-card.played{background:linear-gradient(155deg,#fff,#ffe9c9)}
+      @keyframes dealIn{from{transform:translateY(-26px) rotate(-8deg) scale(.85); opacity:0} to{transform:translateY(0) rotate(0deg) scale(1); opacity:1}}
+      @keyframes popIn{from{transform:scale(.6) rotate(-6deg); opacity:0} to{transform:scale(1) rotate(-1.5deg); opacity:1}}
+      @keyframes glowPulse{from{box-shadow:0 0 0 4px var(--gold), 0 0 18px rgba(255,197,61,.7)} to{box-shadow:0 0 0 7px var(--gold), 0 0 42px rgba(255,197,61,.95)}}
+      button.pcard{animation:dealIn .35s ease both}
+      #discardSlot .top-card{animation:popIn .35s ease both}
+      .seat.active .who{animation:glowPulse 1s ease-in-out infinite alternate}
+      .seat.active::before{content:""; position:absolute; inset:-22px -30px; border-radius:50%; z-index:-1; pointer-events:none;
+        background:radial-gradient(ellipse at center, rgba(255,197,61,.55) 0%, rgba(255,197,61,0) 68%)}
+      .big-turn{position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:4; font-family:"Archivo Black",sans-serif; font-size:clamp(20px,3.4vw,32px); color:#fff; text-shadow:0 3px 0 rgba(0,0,0,.35), 0 0 26px rgba(255,197,61,.8); background:rgba(20,10,50,.45); border:2px solid rgba(255,197,61,.85); border-radius:999px; padding:8px 22px; pointer-events:none; white-space:nowrap}
+      .dir-arrow{position:absolute; right:14px; top:12px; z-index:4; width:54px; height:54px; border-radius:50%; background:rgba(255,255,255,.92); color:#4c1d95; font-size:30px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.35); pointer-events:none}
+      .colour-splash{position:absolute; inset:0; z-index:8; display:flex; align-items:center; justify-content:center; font-family:"Archivo Black",sans-serif; font-size:clamp(28px,5vw,52px); color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.3); pointer-events:none; animation:splashIn 1.4s ease both}
+      @keyframes splashIn{0%{opacity:0; transform:scale(1.25)} 18%{opacity:.92; transform:scale(1)} 75%{opacity:.92} 100%{opacity:0; transform:scale(1)}}
+      .flash{background:rgba(224,64,38,.93)}
+      .flash::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.9;
+        background-image:radial-gradient(circle 6px at 15% 20%, #ffd23f 98%, transparent), radial-gradient(circle 5px at 80% 15%, #7dd3fc 98%, transparent), radial-gradient(circle 6px at 70% 85%, #2e9e4f 98%, transparent), radial-gradient(circle 5px at 25% 80%, #ff5d8f 98%, transparent), radial-gradient(circle 4px at 50% 10%, #fff 98%, transparent)}
+      .flash .big, .flash .who2{position:relative; z-index:1}
+      #winnerOverlay .sheet{background:linear-gradient(170deg,#fff,#fff3a6); border:4px solid var(--gold)}
+      #winnerOverlay .sheet h2{font-size:34px}
       /* ---------- phone hand-only mode (remote phones) ---------- */
       .hand-top{display:none; align-items:center; gap:10px; margin:10px 0 0; font-weight:800; font-size:14px}
-      .hand-top .ht-card .card{width:52px; height:76px}
+      .hand-top .ht-card .card{width:49px; height:76px}
       .hand-top .ht-card .card .oval .val{font-size:16px}
       .hand-top .ht-card .card .corner{font-size:10px}
       .rotate-prompt{display:none; align-items:center; gap:14px; background:var(--page); border:2px dashed var(--panel-line); border-radius:16px; padding:18px; margin:12px 0; font-size:15px; line-height:1.45}
@@ -403,11 +426,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       body.phone-mode .topbar, body.phone-mode .seg, body.phone-mode .board-scene, body.phone-mode .log, body.phone-mode #exitBtn{display:none !important}
       body.phone-mode .app{max-width:none; padding:10px 10px 20px}
       body.phone-mode .game-layout{grid-template-columns:1fr}
-      body.phone-mode .phone-wrap{border-width:3px; border-radius:24px; min-height:calc(100vh - 110px)}
+      body.phone-mode{overflow:hidden}
+      body.phone-mode .phone-wrap{border-width:3px; border-radius:24px; min-height:0; height:calc(100dvh - 20px); height:calc(100vh - 20px); display:flex; flex-direction:column; padding:10px 12px; overflow:hidden}
+      body.phone-mode .hand{flex:1; min-height:0; align-items:center; margin:6px 0; padding:8px 10px}
+      body.phone-mode .phone-actions{margin-top:6px}
+      body.phone-mode .log{display:none}
+      @media (max-height:520px) and (orientation:landscape){
+        #joinScreen .panel{padding:12px 16px}
+        #joinScreen .panel h2{font-size:19px; margin-bottom:2px}
+        #joinScreen .panel .sub{font-size:12.5px; margin-bottom:8px}
+        .code-input{font-size:22px; padding:6px; margin-bottom:8px}
+        #joinScreen .name-input{padding:8px 12px; font-size:16px; margin-bottom:10px !important}
+        #joinScreen .lobby-actions .btn{padding:10px 18px; min-height:40px}
+        #joinScreen .hint{margin-top:6px; font-size:12px}
+        #joinScreen .join-wrap{max-height:100dvh; overflow:hidden}
+        body.phone-mode .hand .card{width:72px; height:112px}
+        body.phone-mode .phone-head h2{font-size:17px}
+      }
+      #joinScreen .join-wrap{max-height:100dvh}
       body.phone-mode .hand{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding:18px 12px 16px; gap:0}
       body.phone-mode .hand button.pcard{margin-left:-12px}
       body.phone-mode .hand button.pcard:first-child{margin-left:0}
-      body.phone-mode .hand .card{width:92px; height:132px}
+      body.phone-mode .hand .card{width:85px; height:132px}
       body.phone-mode .hand-top:not([hidden]){display:flex}
       body.phone-mode .rotate-prompt:not([hidden]){display:flex}
       @media (orientation: landscape){
@@ -446,18 +486,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       body.host-game .fan .back{width:48px; height:68px; margin-left:-24px; border-radius:10px}
       body.host-game .centre{gap:56px}
       body.host-game .pile::before{top:190px; width:170px; height:32px}
-      body.host-game .stack-card{width:150px; height:216px; border-radius:20px}
+      body.host-game .stack-card{width:139px; height:216px; border-radius:20px}
       body.host-game .stack-card.back::after{width:104px; height:104px; font-size:19px}
-      body.host-game .card.small{width:150px; height:216px; border-radius:20px}
+      body.host-game .card.small{width:139px; height:216px; border-radius:20px}
       body.host-game .card.small .oval .val{font-size:52px}
       body.host-game .card.small .corner{font-size:22px}
-      body.host-game #discardSlot{width:150px; height:216px}
+      body.host-game #discardSlot{width:139px; height:216px}
       body.host-game .pile .lbl{font-size:15px}
       body.host-game .pile .num{font-size:15px}
       @media (max-width:900px){
         body.host-game .table{min-height:calc(100vh - 150px); height:calc(100vh - 150px)}
         body.host-game .seat{width:170px}
-        body.host-game .stack-card, body.host-game .card.small, body.host-game #discardSlot{width:104px; height:150px}
+        body.host-game .stack-card, body.host-game .card.small, body.host-game #discardSlot{width:97px; height:150px}
         body.host-game .card.small .oval .val{font-size:36px}
         body.host-game .centre{gap:28px}
         body.host-game .seat .fan{height:56px}
@@ -786,6 +826,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         pendingDraw: 0,         // stacked +2 total waiting on current player
         drewCardId: null,       // card drawn this turn (only it may be played)
         phase: "lobby",         // lobby | playing | ended
+        dealing: false, lastWildColour: null, lastPlaySeat: -1, lastDrawSeat: -1,
         turnSeq: 0,             // invalidates stale bot timers
         pendingWildCard: null   // card id waiting on a colour choice
       };
@@ -797,9 +838,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         for (var i=0;i<4;i++) out += letters[Math.floor(Math.random()*letters.length)];
         return out;
       }
+      function cryptoRand(n){
+        try {
+          var buf = new Uint32Array(1);
+          (window.crypto || window.msCrypto).getRandomValues(buf);
+          return buf[0] % n;
+        } catch (e) { return Math.floor(Math.random()*n); }
+      }
+      // Proper shuffle: Fisher-Yates with crypto randomness, 3 passes + a cut.
+      // Same routine is used for the initial deck and for reshuffling the discard pile.
       function shuffle(a){
-        for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
-        return a;
+        for (var pass=0; pass<3; pass++){
+          for (var i=a.length-1;i>0;i--){ var j=cryptoRand(i+1); var t=a[i]; a[i]=a[j]; a[j]=t; }
+        }
+        var cut = a.length ? cryptoRand(a.length) : 0;
+        return a.slice(cut).concat(a.slice(0, cut));
+      }
+      function colourCount(hand, colour){
+        var n = 0;
+        hand.forEach(function(c){ if (c.colour === colour) n++; });
+        return n;
+      }
+      function handIsColourHeavy(hand){
+        return COLOURS.some(function(c){ return colourCount(hand, c) >= 6; });
       }
       var toastTimer = null;
       function toast(msg){
@@ -816,6 +877,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
       /* ================= deck ================= */
+      // Standard UNO deck, exactly 108 cards: per colour 1x0, 2x each 1-9,
+      // 2x Skip, 2x Reverse, 2x Draw 2 (=25 per colour, 100 total) + 4 Wild + 4 Wild Draw 4.
       function buildDeck(){
         var deck = [];
         function add(colour, value){ deck.push({ id: ++cardSeq, colour: colour, value: value }); }
@@ -824,6 +887,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           ["1","2","3","4","5","6","7","8","9","skip","reverse","draw2"].forEach(function(v){ add(c,v); add(c,v); });
         });
         for (var i=0;i<4;i++){ add("wild","wild"); add("wild","wild4"); }
+        if (deck.length !== 108) throw new Error("deck must be 108, got " + deck.length);
         return shuffle(deck);
       }
       function valueLabel(v){
@@ -1079,6 +1143,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         updateRotatePrompt();
       }
 
+      /* ================= deal / flight animation ================= */
+      function seatCentre(i){
+        var seats = document.querySelectorAll("#tableEl .seat");
+        var table = $("tableEl");
+        if (!seats[i] || !table) return {x: 50, y: 50};
+        var tr = table.getBoundingClientRect(), sr = seats[i].getBoundingClientRect();
+        return { x: ((sr.left + sr.width/2 - tr.left) / tr.width) * 100,
+                 y: ((sr.top + sr.height/2 - tr.top) / tr.height) * 100 };
+      }
+      function flyCard(fromPct, toPct, played){
+        var table = $("tableEl");
+        if (!table) return;
+        var el = document.createElement("div");
+        el.className = "fly-card" + (played ? " played" : "");
+        el.style.left = "calc(" + fromPct.x + "% - 24px)";
+        el.style.top = "calc(" + fromPct.y + "% - 37px)";
+        table.appendChild(el);
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            el.style.left = "calc(" + toPct.x + "% - 24px)";
+            el.style.top = "calc(" + toPct.y + "% - 37px)";
+            el.style.transform = "rotate(18deg) scale(1.05)";
+          });
+        });
+        setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+      }
+      function flyDealToSeat(i){ flyCard({x:50, y:52}, seatCentre(i), false); }
+      function flyPlayToDiscard(i){ flyCard(seatCentre(i), {x:50, y:52}, true); }
+      function flyDrawToSeat(i){ flyCard({x:38, y:52}, seatCentre(i), false); }
+
       /* ================= game setup ================= */
       function startGame(){
         var names = S.demoMode
@@ -1086,9 +1180,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           : lobbyPlayers();
         S.players = names.map(function(p){ return { name:p.name, isBot:p.isBot, hand:[] }; });
         S.myIdx = S.demoMode ? 0 : -1;   // host never plays; demo player is seat 0
-        S.deck = buildDeck();
         S.discard = []; S.pendingDraw = 0; S.drewCardId = null; S.dir = 1; S.current = 0;
-        for (var r=0;r<7;r++) S.players.forEach(function(p){ p.hand.push(S.deck.pop()); });
+        S.dealing = true;
+        // Build ONE 108-card deck, deal the mixed hands from it, then take
+        // the opening discard from the same deck: 28 dealt + 1 discard + 79 left = 108.
+        var mixedHands = (function(){
+          for (var attempt=0; attempt<5; attempt++){
+            var d = buildDeck();
+            var hands = S.players.map(function(){ return []; });
+            for (var r=0;r<7;r++) hands.forEach(function(h){ h.push(d.pop()); });
+            if (!hands.some(handIsColourHeavy)) return {deck:d, hands:hands};
+          }
+          var d2 = buildDeck();
+          var hands2 = S.players.map(function(){ return []; });
+          for (var r2=0;r2<7;r2++) hands2.forEach(function(h){ h.push(d2.pop()); });
+          return {deck:d2, hands:hands2};
+        })();
+        S.deck = mixedHands.deck;
         var first = S.deck.pop();
         if (first.value === "wild4"){ S.deck.push(first); shuffle(S.deck); first = S.deck.pop(); }
         S.discard.push(first);
@@ -1104,7 +1212,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         $("gameScreen").hidden = false;
         $("winnerOverlay").hidden = true;
         renderAll();
-        maybeBotTurn();
+        // Animated deal: one card at a time, round-robin — player 1, 2, 3, 4,
+        // then player 1 again — until everyone has 7. On the TV a card flies
+        // from the draw pile to that player's seat; on each phone the hand
+        // grows one card at a time (each broadcast carries the new hand).
+        var total = S.players.length * 7;
+        var dealtCount = 0;
+        S.players.forEach(function(p){ p.hand = []; });
+        renderAll();
+        var dealTimer = setInterval(function(){
+          if (dealtCount >= total || S.phase !== "playing"){
+            clearInterval(dealTimer);
+            S.dealing = false;
+            renderAll();
+            maybeBotTurn();
+            return;
+          }
+          var seatIdx = dealtCount % S.players.length;
+          var round = Math.floor(dealtCount / S.players.length);
+          var cardToGive = mixedHands.hands[seatIdx][round];
+          if (!cardToGive){ clearInterval(dealTimer); S.dealing = false; renderAll(); maybeBotTurn(); return; }
+          S.players[seatIdx].hand.push(cardToGive);
+          dealtCount++;
+          flyDealToSeat(seatIdx);
+          renderAll();
+        }, 170);
       }
       function exitToLobby(){
         var wasRemote = (typeof NET !== "undefined" && NET.remote);
@@ -1133,7 +1265,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         maybeBotTurn();
       }
       function playCard(playerIdx, card, chosenColour){
+        if (S.dealing) return;
         var p = S.players[playerIdx];
+        S.lastPlaySeat = playerIdx;
+        if (card.colour === "wild" && chosenColour) S.lastWildColour = chosenColour;
+        flyPlayToDiscard(playerIdx);
         p.hand = p.hand.filter(function(c){ return c.id !== card.id; });
         S.discard.push(card);
         S.activeColour = card.colour === "wild" ? chosenColour : card.colour;
@@ -1177,7 +1313,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         maybeBotTurn();
       }
       function humanDraw(){
+        if (S.dealing) return;
         if (S.phase !== "playing" || S.myIdx < 0 || S.current !== S.myIdx) return;
+        flyDrawToSeat(S.myIdx);
         if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"draw"}); return; }
         var me = S.players[S.myIdx];
         if (S.pendingDraw > 0){
@@ -1212,6 +1350,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       /* ================= bots ================= */
       function maybeBotTurn(){
+        if (S.dealing) return;
         if (typeof NET !== "undefined" && NET.remote) return;
         if (S.phase !== "playing") return;
         var p = S.players[S.current];
@@ -1280,6 +1419,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       function renderBoard(){
         var table = $("tableEl");
+        // Big turn spotlight + direction arrow + wild colour splash (TV spectacle)
+        var bt = document.getElementById("bigTurnEl");
+        if (!bt){ bt = document.createElement("div"); bt.className = "big-turn"; bt.id = "bigTurnEl"; table.appendChild(bt); }
+        if (S.phase === "playing" && S.players[S.current]){
+          bt.hidden = false;
+          bt.textContent = (S.dir === 1 ? "↻ " : "↺ ") + S.players[S.current].name + "'s turn";
+        } else bt.hidden = true;
+        var da = document.getElementById("dirArrowEl");
+        if (!da){ da = document.createElement("div"); da.className = "dir-arrow"; da.id = "dirArrowEl"; table.appendChild(da); }
+        da.textContent = S.dir === 1 ? "↻" : "↺";
+        da.style.display = S.phase === "playing" ? "flex" : "none";
+        var cs = document.getElementById("colourSplashEl");
+        if (S.lastWildColour){
+          if (!cs){ cs = document.createElement("div"); cs.className = "colour-splash"; cs.id = "colourSplashEl"; table.appendChild(cs); }
+          cs.style.background = COLOUR_HEX[S.lastWildColour];
+          cs.textContent = "WILD → " + S.lastWildColour.toUpperCase();
+          cs.style.display = "flex";
+          var wc = S.lastWildColour; S.lastWildColour = null;
+          setTimeout(function(){ var el = document.getElementById("colourSplashEl"); if (el) el.style.display = "none"; }, 1450);
+        }
         Array.prototype.forEach.call(table.querySelectorAll(".seat"), function(el){ el.remove(); });
         var positions = seatPositions(S.players.length);
         S.players.forEach(function(p, i){
@@ -1341,13 +1500,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         else status = "Waiting for " + S.players[S.current].name + "…";
         $("handSub").textContent = status;
         $("handEl").innerHTML = "";
-        me.hand.forEach(function(card){
+        me.hand.forEach(function(card, ci){
           var playable = myTurn && canPlay(card);
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "pcard" + (myTurn ? (playable ? " playable" : " dim") : "");
           btn.disabled = !playable;
           btn.setAttribute("aria-label", cardName(card) + (playable ? " — play" : ""));
+          btn.style.animationDelay = (ci * 60) + "ms";
           btn.innerHTML = cardHTML(card, false);
           btn.addEventListener("click", function(){
             if (card.colour === "wild"){
@@ -1643,6 +1803,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     NET.hostDraw = function(idx){
       if (S.phase !== "playing" || idx < 0 || S.current !== idx) return;
+      if (typeof flyDrawToSeat === "function") flyDrawToSeat(idx);
       var me = S.players[idx];
       if (S.pendingDraw > 0){
         var n = S.pendingDraw; S.pendingDraw = 0;

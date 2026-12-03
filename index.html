@@ -391,10 +391,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         button.pcard .card{transition:none}
       }
 
-      /* ---------- host plays toggle ---------- */
-      .host-toggle{display:flex; gap:10px; align-items:flex-start; background:var(--page); border:2px solid var(--panel-line); border-radius:14px; padding:12px 14px; font-size:15px; line-height:1.4; cursor:pointer; margin-bottom:12px}
-      .host-toggle input{width:22px; height:22px; flex:0 0 22px; margin-top:1px; accent-color:var(--pink); cursor:pointer}
-
       /* ---------- phone hand-only mode (remote phones) ---------- */
       .hand-top{display:none; align-items:center; gap:10px; margin:10px 0 0; font-weight:800; font-size:14px}
       .hand-top .ht-card .card{width:52px; height:76px}
@@ -416,6 +412,56 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       body.phone-mode .rotate-prompt:not([hidden]){display:flex}
       @media (orientation: landscape){
         body.phone-mode .hand{justify-content:center}
+      }
+
+      /* ---------- Lobby Leader ---------- */
+      .leader-line{display:flex; align-items:center; gap:8px; background:linear-gradient(90deg,#fff3a6,#ffe1ec); border:2px solid var(--gold); border-radius:12px; padding:9px 12px; font-weight:800; font-size:14px; margin-bottom:12px}
+      .leader-line .crown{font-size:18px}
+      .seats .ptag.leader-tag{color:#b45309}
+      .leader-controls{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+      .leader-controls[hidden]{display:none}
+
+      /* ---------- in-game TV board: minimal + LARGE (host only) ---------- */
+      #exitLobbyTopBtn{display:none}
+      body.host-game #exitLobbyTopBtn{display:inline-block}
+      body.host-game .app{max-width:none; padding:8px 20px 14px}
+      body.host-game .topbar{flex-wrap:nowrap; justify-content:space-between}
+      body.host-game .topbar .wordmark, body.host-game .topbar .spacer{display:none}
+      body.host-game .game-toolbar{display:none}
+      body.host-game .game-layout{grid-template-columns:1fr}
+      body.host-game .phone-wrap{display:none !important}
+      body.host-game .board-scene{padding:0; margin:0}
+      body.host-game .board-wrap{padding:22px 22px 16px}
+      body.host-game .board-head .bt{display:none}
+      body.host-game .board-head .meta{font-size:17px}
+      body.host-game .dir-pill{font-size:16px; padding:8px 16px}
+      body.host-game .pending-badge{font-size:19px; padding:9px 20px}
+      body.host-game .table{min-height:calc(100vh - 170px); height:calc(100vh - 170px)}
+      body.host-game .table::after{width:520px; height:380px}
+      body.host-game .seat{width:250px}
+      body.host-game .seat .who{font-size:20px; padding:5px 16px 5px 6px}
+      body.host-game .seat .who .avatar{width:42px; height:42px; flex-basis:42px; font-size:18px}
+      body.host-game .seat .count{font-size:16px}
+      body.host-game .seat .fan{height:86px}
+      body.host-game .fan .back{width:48px; height:68px; margin-left:-24px; border-radius:10px}
+      body.host-game .centre{gap:56px}
+      body.host-game .pile::before{top:190px; width:170px; height:32px}
+      body.host-game .stack-card{width:150px; height:216px; border-radius:20px}
+      body.host-game .stack-card.back::after{width:104px; height:104px; font-size:19px}
+      body.host-game .card.small{width:150px; height:216px; border-radius:20px}
+      body.host-game .card.small .oval .val{font-size:52px}
+      body.host-game .card.small .corner{font-size:22px}
+      body.host-game #discardSlot{width:150px; height:216px}
+      body.host-game .pile .lbl{font-size:15px}
+      body.host-game .pile .num{font-size:15px}
+      @media (max-width:900px){
+        body.host-game .table{min-height:calc(100vh - 150px); height:calc(100vh - 150px)}
+        body.host-game .seat{width:170px}
+        body.host-game .stack-card, body.host-game .card.small, body.host-game #discardSlot{width:104px; height:150px}
+        body.host-game .card.small .oval .val{font-size:36px}
+        body.host-game .centre{gap:28px}
+        body.host-game .seat .fan{height:56px}
+        body.host-game .fan .back{width:32px; height:46px; margin-left:-16px}
       }
 
       /* ---------- TV target: 960x540, no scroll, inside overscan ---------- */
@@ -464,6 +510,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           <span>Room</span><strong id="roomCodeTop">----</strong>
           <button type="button" id="copyCodeBtn">Copy</button>
         </div>
+        <button type="button" class="btn" id="exitLobbyTopBtn">Exit Lobby</button>
       </header>
 
       <!-- ============ LANDING ============ -->
@@ -472,11 +519,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           <div class="panel hero">
             <div class="wordmark-big">LAST CARD<span class="bang">!</span></div>
             <p class="tagline">The colour-matching card game, round the kitchen table.</p>
-            <p class="intro">This is our game — classic, fast, and a little bit ruthless. The TV is the table in the middle — and the host. It doesn&rsquo;t play unless you tick “Host plays too” — and your phone is your hand. Deal in, match the colours, and don&rsquo;t get caught holding the cards.</p>
+            <p class="intro">This is our game — classic, fast, and a little bit ruthless. The TV is the table in the middle — and the host. It never plays. Your phone is your hand. Deal in, match the colours, and don&rsquo;t get caught holding the cards.</p>
             <div class="landing-cta">
               <div class="big-choice">
                 <h3>Host on the TV</h3>
-                <p>Create a lobby on this TV or computer. The TV hosts the game — it only plays if you tick “Host plays too”. Friends scan the QR code or open the join link — the room code is already filled in — pick a name, and they&rsquo;re in.</p>
+                <p>Create a lobby on this TV or computer. The TV hosts the game — it never plays. Friends scan the QR code or open the join link — the room code is already filled in — pick a name, and they&rsquo;re in. The first player to join is the Lobby Leader and starts the game from their phone.</p>
                 <button type="button" class="btn primary" id="createLobbyBtn">Create Lobby</button>
               </div>
               <div class="big-choice">
@@ -509,13 +556,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="lobby-grid">
           <div class="panel">
             <h2>Lobby — you&rsquo;re the host</h2>
-            <p class="sub">This TV is the table and the host. It deals and runs the game, but it doesn&rsquo;t play — unless you tick “Host plays too”. Friends scan the QR code or open the join link, pick a name, and their names appear in the seats below. Press Start when everyone&rsquo;s in. Demo players can fill any empty seats so you can test the full game solo.</p>
+            <p class="sub">This TV is the table and the host. It deals and runs the game, but it never plays. Friends scan the QR code or open the join link, pick a name, and their names appear in the seats below. The first player to join is the Lobby Leader — they start the game from their phone. Press Start here too if you need to. Demo players can fill any empty seats so you can test the full game solo.</p>
 
-            <label class="host-toggle" for="hostPlaysChk"><input type="checkbox" id="hostPlaysChk" /> <span><strong>Host plays too</strong> — the TV joins the game as a player</span></label>
-            <div id="hostNameRow" hidden>
-              <label class="field" for="nameInput">Host&rsquo;s name (you&rsquo;re playing)</label>
-              <input class="name-input" id="nameInput" type="text" maxlength="14" value="Danny" autocomplete="off" />
-            </div>
+            <p class="leader-line" id="leaderLine"><span class="crown">&#9733;</span><span id="leaderText">First player to join becomes the Lobby Leader.</span></p>
 
             <ul class="seats" id="seatList"></ul>
 
@@ -527,9 +570,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <button type="button" class="btn gold" id="previewHandBtn">Preview my hand</button>
               <button type="button" class="btn" id="lobbyBackBtn">Back to home</button>
             </div>
-            <p class="hint" id="startHint">Need at least 2 players to join — 2 to 4 joiners, 7 cards each. The TV is just the host unless “Host plays too” is ticked.</p>
+            <p class="hint" id="startHint">Need at least 2 players to join — 2 to 4 players, 7 cards each. The TV is just the host and never plays.</p>
             <p class="hint">No phone handy? <strong>Preview my hand</strong> starts a demo game against demo players and opens the phone hand view right here — no QR scan needed.</p>
-            <p class="demo-note">On the TV, the other players appear as fanned card backs around the table — 2 players sit opposite each other, 3 players take the top, left and right seats with the bottom seat empty, and 4 players take every side. Hands stay private on each player's own screen. The host has no hand unless “Host plays too” is ticked.</p>
+            <p class="demo-note">On the TV, the other players appear as fanned card backs around the table — 2 players sit opposite each other, 3 players take the top, left and right seats with the bottom seat empty, and 4 players take every side. Hands stay private on each player's own screen. The host never has a hand.</p>
           </div>
 
           <div class="side-stack">
@@ -606,6 +649,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             <h2 id="waitingTitle">Waiting for the host…</h2>
             <p class="sub" id="waitingSub">You're in the lobby. Keep this screen open — when the host starts, your 7 cards are dealt here.</p>
             <ul class="waiting-list" id="waitingList"></ul>
+            <div class="leader-controls" id="leaderControls" hidden>
+              <button type="button" class="btn primary" id="leaderStartBtn">Start Game</button>
+              <button type="button" class="btn" id="leaderExitBtn">Exit Lobby</button>
+            </div>
             <div class="lobby-actions" style="justify-content:center">
               <button type="button" class="btn" id="leaveRoomBtn">Leave room</button>
               <button type="button" class="btn gold" id="waitingHostBtn">Open host lobby</button>
@@ -726,10 +773,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       var S = {
         roomCode: makeCode(),
-        hostPlays: false,         // TV/computer hosts but does not play unless ticked
-        hostName: "",
+        demoPlayerName: "You",  // local demo player name (demo mode only)
         demoMode: false,
-        myIdx: 0,               // seat index of this device (0 = host)
+        myIdx: -1,              // seat index of this device (-1 = host, never plays; 0 = demo player)
         bots: [],               // names of demo players
         guests: [],             // names added through the join flow (QR / code + name)
         gameLink: "",           // optional shared link the QR code points at
@@ -827,27 +873,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
 
       /* ================= lobby ================= */
+      // First guest to join is the Lobby Leader: they play on their phone
+      // and control Start / Exit from their phone. The host never plays.
+      function leaderName(){
+        return S.guests.length ? S.guests[0] : null;
+      }
       function lobbyPlayers(){
         var list = [];
-        if (S.hostPlays){
-          var me = $("nameInput").value.trim() || "You";
-          list.push({ name: me, isBot:false, isHost:true });
-        }
         S.guests.forEach(function(n){ var remote = (typeof NET !== "undefined" && NET.remoteNames.indexOf(n.toLowerCase()) !== -1); list.push({ name:n, isBot: !remote, joined:true }); });
         S.bots.forEach(function(n){ list.push({ name:n, isBot:true }); });
         return list;
+      }
+      function updateLeaderControls(myName, players){
+        var lc = $("leaderControls");
+        if (!lc) return;
+        var list = players || lobbyPlayers();
+        var leader = null;
+        for (var i=0;i<list.length;i++){ if (list[i].joined){ leader = list[i].name; break; } }
+        var amLeader = !!myName && leader === myName;
+        lc.hidden = !amLeader;
+        var sb = $("leaderStartBtn");
+        if (sb){
+          var real = list.filter(function(p){ return p.joined; }).length;
+          sb.disabled = real < 2;
+          sb.textContent = real < 2 ? "Start Game (need 2+ players)" : "Start Game";
+        }
+        var wt = $("waitingTitle");
+        if (wt && amLeader) wt.textContent = myName + ", you're the Lobby Leader!";
+        var ws = $("waitingSub");
+        if (ws && amLeader) ws.textContent = "You start the game from your phone when everyone's in — and you can exit the lobby too.";
       }
       function renderLobby(){
         $("roomCodeTop").textContent = S.roomCode;
         $("roomChip").hidden = $("lobbyScreen").hidden;
         var list = lobbyPlayers();
-        $("hostPlaysChk").checked = S.hostPlays;
-        $("hostNameRow").hidden = !S.hostPlays;
+        var leader = leaderName();
+        var lt = $("leaderText");
+        if (lt) lt.textContent = leader ? ("Lobby Leader: " + leader + " — controls Start / Exit from their phone.") : "First player to join becomes the Lobby Leader.";
         $("seatList").innerHTML = list.map(function(p, i){
-          var tag = p.isHost ? "Host · playing" : (p.joined ? "Joined · ready" : "Demo player");
+          var tag = (leader && p.name === leader) ? "Lobby Leader" : (p.joined ? "Joined · ready" : "Demo player");
           var remove = p.isBot ? '<button type="button" class="remove" data-remove="'+esc(p.name)+'">Remove</button>' : "";
           return '<li><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
-                 '<span><span class="pname">'+esc(p.name)+'</span><br><span class="ptag">'+tag+'</span></span>' + remove + '</li>';
+                 '<span><span class="pname">'+esc(p.name)+'</span><br><span class="ptag'+((leader && p.name === leader) ? ' leader-tag' : '')+'">'+tag+'</span></span>' + remove + '</li>';
         }).join("");
         Array.prototype.forEach.call(document.querySelectorAll("[data-remove]"), function(btn){
           btn.addEventListener("click", function(){
@@ -863,9 +930,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         $("guestJoinBtn").disabled = list.length >= 4;
         $("startBtn").disabled = list.length < 2 || realCount < 2;
         if (realCount < 2){
-          $("startHint").textContent = S.hostPlays
-            ? "Add at least one more player to start — 2 to 4 players total, 7 cards each."
-            : "Need at least 2 players to join — 2 to 4 joiners, 7 cards each. The TV is just the host unless “Host plays too” is ticked.";
+          $("startHint").textContent = "Need at least 2 players to join — 2 to 4 players, 7 cards each. The first to join is the Lobby Leader and starts the game from their phone.";
         } else {
           $("startHint").textContent = list.length + " players ready. The host deals 7 cards each and the game starts on the TV board.";
         }
@@ -924,6 +989,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return true;
       }
       function showLanding(){
+        document.body.classList.remove("host-game");
         if (typeof NET !== "undefined" && NET.isHost) NET.stopHost();
         $("lobbyScreen").hidden = true;
         $("gameScreen").hidden = true;
@@ -963,19 +1029,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         S.roomCode = code;
         // On this device the joiner takes a seat in the lobby; the waiting
         // screen is the phone's view until the host starts.
-        if (!S.guests.some(function(n){ return n.toLowerCase() === name.toLowerCase(); }) &&
-            ($("nameInput").value.trim() || "You").toLowerCase() !== name.toLowerCase()){
+        if (!S.guests.some(function(n){ return n.toLowerCase() === name.toLowerCase(); })){
           S.guests.push(name);
         }
         $("waitingTitle").textContent = name + ", you're in room " + code;
         $("waitingSub").textContent = "You're on the list for this room. Your 7 cards will be dealt here when the host starts.";
+        var ld = leaderName();
         $("waitingList").innerHTML = lobbyPlayers().map(function(p, i){
           return '<li><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
-                 esc(p.name) + (i===0 ? ' <span class="ptag">· Host</span>' : '') + '</li>';
+                 esc(p.name) + (ld && p.name === ld ? ' <span class="ptag leader-tag">· Lobby Leader</span>' : '') + '</li>';
         }).join("");
         $("joinFormPanel").hidden = true;
         $("joinWaitingPanel").hidden = false;
         renderLobby();
+        updateLeaderControls(name);
       }
       function requestedRoom(){
         try {
@@ -1014,10 +1081,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       /* ================= game setup ================= */
       function startGame(){
-        var names = lobbyPlayers();
+        var names = S.demoMode
+          ? [{ name: S.demoPlayerName, isBot:false }].concat(S.bots.map(function(n){ return { name:n, isBot:true }; }))
+          : lobbyPlayers();
         S.players = names.map(function(p){ return { name:p.name, isBot:p.isBot, hand:[] }; });
-        S.myIdx = S.hostPlays ? 0 : -1;
-        S.hostName = S.hostPlays ? names[0].name : "";
+        S.myIdx = S.demoMode ? 0 : -1;   // host never plays; demo player is seat 0
         S.deck = buildDeck();
         S.discard = []; S.pendingDraw = 0; S.drewCardId = null; S.dir = 1; S.current = 0;
         for (var r=0;r<7;r++) S.players.forEach(function(p){ p.hand.push(S.deck.pop()); });
@@ -1028,7 +1096,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         S.phase = "playing";
         logLines = [];
         log("Game started in room " + S.roomCode + ". " + cardName(first) + " opens the discard pile.");
-        if (!S.hostPlays) log("The host is dealing only — no hand, no turns.");
+        log("The host is dealing only — it never plays.");
         if (first.colour === "wild") log("The opening Wild takes " + S.activeColour + ".");
         $("landingScreen").hidden = true;
         $("lobbyScreen").hidden = true;
@@ -1042,6 +1110,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var wasRemote = (typeof NET !== "undefined" && NET.remote);
         if (typeof NET !== "undefined") NET.onExitToLobby();
         S.phase = "lobby"; S.turnSeq++;
+        document.body.classList.remove("host-game");
         setPhoneMode(false); S.demoMode = false;
         $("joinScreen").hidden = true;
         $("gameScreen").hidden = true;
@@ -1309,11 +1378,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         updateRotatePrompt();
       }
-      function renderAll(){ renderBoard(); renderHand(); }
+      function updateGameMode(){
+        var hostGame = S.phase === "playing" && S.myIdx < 0 && !S.demoMode && !(typeof NET !== "undefined" && NET.remote);
+        document.body.classList.toggle("host-game", hostGame);
+        if (hostGame) $("gameLayout").className = "game-layout";
+      }
+      function renderAll(){ updateGameMode(); renderBoard(); renderHand(); }
 
       /* ================= wiring ================= */
       $("addBotBtn").addEventListener("click", function(){
-        var used = S.bots.concat(S.guests, [$("nameInput").value.trim()]);
+        var used = S.bots.concat(S.guests);
         var next = BOT_NAMES.filter(function(n){ return used.indexOf(n) === -1; })[0];
         if (next && lobbyPlayers().length < 4){ S.bots.push(next); renderLobby(); }
       });
@@ -1322,12 +1396,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (navigator.clipboard) navigator.clipboard.writeText(S.roomCode).then(function(){ toast("Room code " + S.roomCode + " copied"); }, function(){ toast("Room code: " + S.roomCode); });
         else toast("Room code: " + S.roomCode);
       });
-      $("nameInput").addEventListener("input", renderLobby);
-      $("hostPlaysChk").addEventListener("change", function(){ S.hostPlays = $("hostPlaysChk").checked; renderLobby(); });
+      $("leaderStartBtn").addEventListener("click", function(){
+        if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"start"}); return; }
+        startGame();
+      });
+      $("leaderExitBtn").addEventListener("click", function(){
+        if (typeof NET !== "undefined" && NET.remote){ NET.leaderExit(); return; }
+        var name = $("joinNameInput").value.trim();
+        S.guests = S.guests.filter(function(n){ return n.toLowerCase() !== name.toLowerCase(); });
+        showLobbyScreen();
+      });
+      $("exitLobbyTopBtn").addEventListener("click", exitToLobby);
       $("startBtn").addEventListener("click", startGame);
       $("exitBtn").addEventListener("click", exitToLobby);
       $("winnerExitBtn").addEventListener("click", exitToLobby);
-      $("rematchBtn").addEventListener("click", function(){ if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"rematch"}); return; } S.guests = (typeof NET !== "undefined") ? NET.remoteGuestNames() : []; S.bots = S.players.filter(function(p){ return p.isBot; }).map(function(p){ return p.name; }); if (S.hostPlays && S.hostName){ $("nameInput").value = S.hostName; } startGame(); });
+      $("rematchBtn").addEventListener("click", function(){ if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"rematch"}); return; } S.guests = (typeof NET !== "undefined") ? NET.remoteGuestNames() : []; S.bots = S.players.filter(function(p){ return p.isBot; }).map(function(p){ return p.name; }); startGame(); });
       $("drawBtn").addEventListener("click", humanDraw);
       $("drawPileBtn").addEventListener("click", humanDraw);
       $("passBtn").addEventListener("click", function(){ if (S.phase !== "playing" || S.myIdx < 0 || S.current !== S.myIdx) return; if (typeof NET !== "undefined" && NET.remote){ NET.send({type:"pass"}); return; } endTurn(); });
@@ -1351,9 +1434,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
       function startDemoGame(){
         S.demoMode = true;
-        S.hostPlays = true;
-        while (lobbyPlayers().length < 3){
-          var used = S.bots.concat(S.guests, [$("nameInput").value.trim()]);
+        S.demoPlayerName = "You";
+        while (S.bots.length < 2){
+          var used = S.bots.concat([S.demoPlayerName]);
           var next = BOT_NAMES.filter(function(n){ return used.indexOf(n) === -1; })[0];
           if (!next) break;
           S.bots.push(next);
@@ -1368,7 +1451,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("landingPreviewBtn").addEventListener("click", startDemoGame);
       $("createLobbyBtn").addEventListener("click", function(){
         S.roomCode = makeCode();
-        S.hostPlays = false;
         S.demoMode = false;
         showLobbyScreen();
         renderLobby();
@@ -1585,10 +1667,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (S.phase !== "ended") return;
       S.guests = NET.remoteGuestNames();
       S.bots = S.players.filter(function(p){ return p.isBot; }).map(function(p){ return p.name; });
-      if (S.hostPlays && S.hostName){
-        var h = document.getElementById("nameInput");
-        if (h) h.value = S.hostName;
-      }
       startGame();
     };
     NET.onHostMessage = function(conn, msg){
@@ -1619,6 +1697,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!rec.name) return;
       var idx = -1;
       S.players.forEach(function(p, i){ if (p.name.toLowerCase() === rec.name.toLowerCase()) idx = i; });
+      if (msg.type === "start"){
+        if (S.phase === "lobby" && rec.name === leaderName()){
+          var real = lobbyPlayers().filter(function(p){ return p.joined; }).length;
+          if (real >= 2) startGame();
+        }
+        return;
+      }
+      if (msg.type === "exitLobby"){
+        if (rec.name === leaderName()){
+          S.guests = S.guests.filter(function(n){ return n.toLowerCase() !== rec.name.toLowerCase(); });
+          renderLobby(); NET.broadcastLobby();
+        }
+        return;
+      }
       if (msg.type === "play"){
         if (S.phase !== "playing" || idx < 0 || S.current !== idx) return;
         var card = null;
@@ -1633,6 +1725,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       if (msg.type === "rematch"){ NET.hostRematch(); return; }
+    };
+    NET.leaderExit = function(){
+      NET.send({type:"exitLobby"});
+      setTimeout(function(){ NET.onExitToLobby(); showLanding(); }, 200);
     };
     NET.onExitToLobby = function(){
       if (NET.remote && NET.peer){ try { NET.peer.destroy(); } catch(e){} NET.peer = null; NET.hostConn = null; NET.remote = false; NET.joined = false; }
@@ -1704,9 +1800,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     NET.renderWaitingList = function(players){
       var el = document.getElementById("waitingList");
       if (!el || !players) return;
+      var ld = null;
+      for (var k=0;k<players.length;k++){ if (players[k].joined){ ld = players[k].name; break; } }
       el.innerHTML = players.map(function(p, i){
         return '<li><span class="avatar" style="background:'+AVATAR_HEX[i%4]+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>' +
-          esc(p.name) + (i===0 ? ' <span class="ptag">· Host</span>' : '') + '</li>';
+          esc(p.name) + (ld && p.name === ld ? ' <span class="ptag leader-tag">· Lobby Leader</span>' : '') + '</li>';
       }).join("");
     };
     NET.onPhoneMessage = function(msg){
@@ -1719,9 +1817,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         document.getElementById("waitingTitle").textContent = msg.name + ", you're in room " + msg.room;
         document.getElementById("waitingSub").textContent = "You're on the list. Waiting for the host to start…";
         NET.renderWaitingList(msg.players);
+        updateLeaderControls(NET.myName, msg.players);
         return;
       }
-      if (msg.type === "lobby"){ NET.renderWaitingList(msg.players); return; }
+      if (msg.type === "lobby"){ NET.renderWaitingList(msg.players); updateLeaderControls(NET.myName, msg.players); return; }
       if (msg.type === "state"){ NET.applyState(msg); return; }
     };
     NET.applyState = function(st){
